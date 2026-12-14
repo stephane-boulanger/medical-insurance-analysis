@@ -213,7 +213,7 @@ with tab1:
                           annotation_text=f"Mean: ${avg_charges:,.0f}", annotation_position="top right")
         fig_hist.add_vline(x=median_charges, line_dash="dot", line_color="#191919", line_width=1.5,
                           annotation_text=f"Median: ${median_charges:,.0f}", annotation_position="top left")
-        fig_hist.update_layout(height=400)
+        fig_hist.update_layout(height=400, yaxis_title='Policyholders', margin=dict(t=70))
         st.plotly_chart(fig_hist, use_container_width=True)
     
     with col2:
