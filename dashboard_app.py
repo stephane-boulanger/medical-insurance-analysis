@@ -453,9 +453,9 @@ with tab4:
     
     with col2:
         st.markdown("""
-        **1. Statut Fumeur** (Impact: +$23,616 / +280%)
+        **1. Statut Fumeur** (Impact: +$23,610 / +280%)
         - Les fumeurs coûtent 3.8x plus cher
-        - Représentent 20.5% de la population mais 48% des coûts
+        - Représentent 20.5% de la population mais 49% des coûts
         
         **2. Âge** (Progression: +119%)
         - Augmentation progressive avec l'âge

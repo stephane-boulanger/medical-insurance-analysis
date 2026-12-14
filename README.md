@@ -22,7 +22,7 @@ The full write-up is in [`outputs/insights_report.md`](outputs/insights_report.m
 Requires Python 3.11+ and `make`.
 
 ```bash
-make run         # creates .venv, installs dependencies, runs the 5 analysis steps (about 20 s)
+make run         # creates .venv, installs dependencies, runs the 5 analysis steps (about 40 s the first time, install included)
 make dashboard   # opens the interactive dashboard on http://localhost:8501
 ```
 
