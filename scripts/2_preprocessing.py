@@ -62,15 +62,15 @@ if missing_before > 0:
     for col in numerical_cols:
         if df_clean[col].isnull().sum() > 0:
             median_val = df_clean[col].median()
-            df_clean[col].fillna(median_val, inplace=True)
+            df_clean[col] = df_clean[col].fillna(median_val)
             print(f"  - {col}: rempli avec la médiane ({median_val:.2f})")
     
     # Pour les variables catégorielles: remplir avec le mode
-    categorical_cols = df_clean.select_dtypes(include=['object']).columns
+    categorical_cols = df_clean.select_dtypes(exclude=[np.number]).columns
     for col in categorical_cols:
         if df_clean[col].isnull().sum() > 0:
             mode_val = df_clean[col].mode()[0]
-            df_clean[col].fillna(mode_val, inplace=True)
+            df_clean[col] = df_clean[col].fillna(mode_val)
             print(f"  - {col}: rempli avec le mode ({mode_val})")
     
     missing_after = df_clean.isnull().sum().sum()
