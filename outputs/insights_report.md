@@ -32,7 +32,7 @@ Cette analyse approfondie des coûts d'assurance médicale révèle que **le sta
 
 **Test statistique**:
 - t-test: p-value < 0.001 (hautement significatif)
-- Les fumeurs représentent 20.5% de la population mais génèrent 48% des coûts totaux
+- Les fumeurs représentent 20.5% de la population mais génèrent 49% des coûts totaux
 
 **Insights**:
 - Le tabagisme est le facteur de risque numéro 1
