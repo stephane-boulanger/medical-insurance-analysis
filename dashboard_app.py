@@ -18,6 +18,8 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import numpy as np
 
+from insights import compute_insights
+
 # ============================================================================
 # CONFIGURATION DE LA PAGE
 # ============================================================================
@@ -89,6 +91,9 @@ def load_data():
 
 # Charger les données
 df = load_data()
+
+# Chiffres cités dans les textes: calculés sur l'ensemble des données, hors filtres
+ins = compute_insights(df)
 
 # ============================================================================
 # HEADER
@@ -242,14 +247,15 @@ with tab1:
         st.plotly_chart(fig_box, use_container_width=True)
     
     # Insights
-    st.markdown("""
+    st.markdown(f"""
     <div class="insight-box">
         <h3>💡 Insights Clés</h3>
         <ul>
-            <li>Les fumeurs coûtent <strong>3.8x plus cher</strong> que les non-fumeurs</li>
+            <li>Les fumeurs coûtent <strong>{ins['smoker_ratio']:.1f}x plus cher</strong> que les non-fumeurs</li>
             <li>La distribution est <strong>asymétrique</strong> avec une longue queue à droite</li>
-            <li>Environ 20% des assurés génèrent 50% des coûts totaux</li>
+            <li>Les 20% d'assurés les plus coûteux génèrent {ins['top20_cost_share']:.0f}% des coûts totaux</li>
         </ul>
+        <p><em>Calculé sur l'ensemble des {ins['count']:,} assurés, hors filtres.</em></p>
     </div>
     """, unsafe_allow_html=True)
     
@@ -438,40 +444,43 @@ with tab3:
 with tab4:
     st.header("💡 Insights Clés et Recommandations")
     
+    st.caption(f"Chiffres calculés sur l'ensemble des {ins['count']:,} assurés, hors filtres.")
+
     # Top 5 Facteurs
     st.subheader("🎯 Top 5 des Facteurs d'Influence")
     
     col1, col2 = st.columns([1, 2])
     
     with col1:
+        corr = ins['correlations']
         factors_data = {
-            'Facteur': ['Statut Fumeur', 'Âge', 'BMI', 'Région', 'Nombre d\'Enfants'],
-            'Impact': ['⭐⭐⭐⭐⭐', '⭐⭐⭐', '⭐⭐', '⭐⭐', '⭐'],
-            'Corrélation': [0.787, 0.299, 0.198, 'Variable', 0.068]
+            'Facteur': ['Statut Fumeur', 'Âge', 'BMI', 'Nombre d\'Enfants'],
+            'Corrélation avec les charges': [
+                f"{corr['smoker']:.3f}", f"{corr['age']:.3f}", f"{corr['bmi']:.3f}", f"{corr['children']:.3f}"
+            ]
         }
         st.dataframe(pd.DataFrame(factors_data), use_container_width=True)
+        st.caption("La région est une variable catégorielle: voir l'écart entre régions ci-contre.")
     
     with col2:
-        st.markdown("""
-        **1. Statut Fumeur** (Impact: +$23,610 / +280%)
-        - Les fumeurs coûtent 3.8x plus cher
-        - Représentent 20.5% de la population mais 49% des coûts
+        st.markdown(f"""
+        **1. Statut Fumeur** (Impact: +\\${ins['smoker_gap']:,.0f} / +{ins['smoker_gap_pct']:.0f}%)
+        - Les fumeurs coûtent {ins['smoker_ratio']:.1f}x plus cher
+        - Représentent {ins['smoker_population_share']:.1f}% de la population mais {ins['smoker_cost_share']:.0f}% des coûts
         
-        **2. Âge** (Progression: +119%)
-        - Augmentation progressive avec l'âge
-        - Accélération après 45 ans
+        **2. Âge** (Progression: +{ins['age_progression_pct']:.0f}%)
+        - Charge moyenne des {ins['oldest_age_category']} ans comparée à celle des {ins['youngest_age_category']} ans
         
-        **3. BMI** (Obésité: +45%)
-        - Impact modéré seul
-        - Effet multiplicateur chez les fumeurs
+        **3. BMI** (Obésité: +{ins['obesity_gap_pct']:.0f}%)
+        - Charge moyenne avec un IMC de 30 ou plus, comparée au reste des assurés
+        - Chez les fumeurs: \\${ins['smoker_obese_mean']:,.0f} avec obésité, \\${ins['smoker_not_obese_mean']:,.0f} sans
         
-        **4. Région** (Écart: $2,388)
-        - Southeast: région la plus coûteuse
-        - Southwest: région la plus économique
+        **4. Région** (Écart: \\${ins['region_gap']:,.0f})
+        - {ins['most_expensive_region'].capitalize()}: charge moyenne la plus élevée
+        - {ins['least_expensive_region'].capitalize()}: charge moyenne la plus basse
         
         **5. Nombre d'Enfants** (Impact faible)
-        - Corrélation très faible (0.068)
-        - Impact non linéaire
+        - Corrélation très faible ({corr['children']:.3f})
         """)
     
     # Recommandations
@@ -486,7 +495,6 @@ with tab4:
             'Offres bas risque'
         ],
         'Priorité': ['Haute', 'Haute', 'Moyenne', 'Moyenne', 'Haute'],
-        'Impact Estimé': ['+$12M/an', '+$8M/an', '+$5M/an', '+$3M/an', '+$5M/an'],
         'Délai': ['Immédiat', '6 mois', '1 an', 'Immédiat', '3 mois']
     })
     
@@ -495,58 +503,52 @@ with tab4:
     # Profils à risque
     st.subheader("🎯 Profils à Risque Identifiés")
     
+    def profile_charges(key):
+        p = ins['profiles'][key]
+        return (f"- Charges observées: \\${p['min']:,.0f} à \\${p['max']:,.0f} "
+                f"(médiane \\${p['median']:,.0f}, {p['count']} assurés)")
+
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.markdown("""
+        st.markdown(f"""
         **🔴 Haut Risque**
         - Fumeur: OUI
         - Âge: > 45 ans
         - IMC: > 30
-        - Charges: $40,000-63,000
-        - Action: Primes 3-4x base
+        {profile_charges('high')}
+        - Action: Primes majorées
         """)
     
     with col2:
-        st.markdown("""
+        st.markdown(f"""
         **🟡 Risque Modéré**
         - Fumeur: NON
         - Âge: 35-50 ans
         - IMC: 25-35
-        - Charges: $12,000-20,000
+        {profile_charges('moderate')}
         - Action: Primes standard
         """)
     
     with col3:
-        st.markdown("""
+        st.markdown(f"""
         **🟢 Bas Risque**
         - Fumeur: NON
         - Âge: < 35 ans
         - IMC: 18.5-25
-        - Charges: $3,000-8,000
+        {profile_charges('low')}
         - Action: Primes attractives
         """)
-    
-    # Impact financier
-    st.subheader("📈 Impact Financier Estimé")
-    
-    impact_data = {
-        'Scénario': ['Actuel (uniforme)', 'Optimisé (différencié)', 'Amélioration'],
-        'Résultat': ['-$7M/an', '+$16M/an', '+$23M/an'],
-        'Variation': ['Baseline', '+328%', '+328%']
-    }
-    
-    st.dataframe(pd.DataFrame(impact_data), use_container_width=True)
 
 # ============================================================================
 # FOOTER
 # ============================================================================
 
 st.markdown("---")
-st.markdown("""
+st.markdown(f"""
 <div style="text-align: center; color: #666; padding: 2rem 0;">
     <p><strong>Dashboard Interactif Streamlit</strong> | Hackathon Subject 2: Analyzing Medical Insurance Costs</p>
-    <p>Données: Medical Cost Personal Datasets (1,338 observations) | © 2025</p>
+    <p>Données: Medical Cost Personal Datasets ({ins['count']:,} observations après nettoyage) | © 2025</p>
 </div>
 """, unsafe_allow_html=True)
 

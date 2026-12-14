@@ -24,7 +24,7 @@ Requires Python 3.11+ and `make`.
 
 ```bash
 make run         # creates .venv, installs dependencies, runs the 5 analysis steps (about 40 s the first time, install included)
-make test        # runs the tests of the cleaning step (pytest)
+make test        # runs the tests of the cleaning step and of the dashboard figures (pytest)
 make dashboard   # opens the interactive dashboard on http://localhost:8501
 ```
 
@@ -47,7 +47,7 @@ MPLBACKEND=Agg .venv/bin/python run_all.py
 | 5. Regional analysis | `scripts/5_regional_analysis.py` | 3 charts in `visualizations/regional/` |
 
 `run_all.py` runs the five steps in order and stops at the first failure. `dashboard_app.py` reads the cleaned
-data and adds filters (smoker, region, sex, age, BMI). `create_interactive_map_v2.py` builds a standalone
+data and adds filters (smoker, region, sex, age, BMI); the figures quoted in its text are computed by `insights.py`. `create_interactive_map_v2.py` builds a standalone
 Plotly map of average charges by US region.
 
 ## Data
@@ -62,8 +62,8 @@ redistributed here with that attribution and is not covered by the MIT license b
 ## Limits
 
 - Descriptive analysis only: no predictive model is trained or evaluated.
-- Tests cover the cleaning step only (duplicate removal, age and BMI categories, missing values);
-  the charts, the regional analysis and the dashboard are not tested.
+- Tests cover the cleaning step (duplicate removal, age and BMI categories, missing values) and the figures
+  quoted in the dashboard text (`insights.py`); the charts and the regional analysis are not tested.
 - Script output, chart labels and the insights report are in French, as delivered at the hackathon.
   The original French README is kept as [`README.fr.md`](README.fr.md).
 
