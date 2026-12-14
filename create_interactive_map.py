@@ -2,16 +2,16 @@ import pandas as pd
 import plotly.express as px
 import json
 
-# Charger les données nettoyées
+# Load the cleaned data
 df = pd.read_csv('data/insurance_clean.csv')
 
-# Calculer les charges moyennes par région
+# Compute average charges by region
 region_avg_charges = df.groupby('region')['charges'].mean().reset_index()
 region_avg_charges.columns = ['Region', 'Average Charges']
 
-# Définir les centroïdes (approximatifs) pour les régions des USA
-# Ces coordonnées sont pour placer des marqueurs ou pour une visualisation conceptuelle
-# Elles ne sont pas utilisées pour un choropleth direct des états, mais pour un choropleth de régions customisées
+# Define the (approximate) centroids for the US regions
+# These coordinates are for placing markers or for a conceptual visualization
+# They are not used for a direct state-level choropleth, but for a choropleth of custom regions
 region_centroids = {
     'northeast': {'lat': 42.36, 'lon': -71.06, 'full_name': 'Northeast US'},
     'southeast': {'lat': 33.75, 'lon': -84.39, 'full_name': 'Southeast US'},
@@ -19,23 +19,23 @@ region_centroids = {
     'northwest': {'lat': 47.61, 'lon': -122.33, 'full_name': 'Northwest US'}
 }
 
-# Ajouter les coordonnées et les noms complets au DataFrame
+# Add the coordinates and full names to the DataFrame
 region_avg_charges['lat'] = region_avg_charges['Region'].map(lambda x: region_centroids[x]['lat'])
 region_avg_charges['lon'] = region_avg_charges['Region'].map(lambda x: region_centroids[x]['lon'])
 region_avg_charges['Full Region Name'] = region_avg_charges['Region'].map(lambda x: region_centroids[x]['full_name'])
 
-# Créer la carte choropleth des États-Unis
-# Comme les régions de votre dataset ne correspondent pas aux états standards, 
-# nous allons utiliser une carte des États-Unis et colorer des régions conceptuelles.
-# Plotly Express ne permet pas de colorer des régions arbitraires sur une carte choropleth d'états sans un fichier GeoJSON correspondant.
-# Une alternative est d'utiliser une carte de type 'scatter_geo' avec des marqueurs colorés ou une carte choropleth par états 
-# où les états sont regroupés en régions.
+# Create the choropleth map of the United States
+# Since the regions in your dataset do not match standard states, 
+# we will use a map of the United States and color conceptual regions.
+# Plotly Express cannot color arbitrary regions on a state choropleth map without a matching GeoJSON file.
+# An alternative is to use a 'scatter_geo' map with colored markers, or a choropleth map by state 
+# where the states are grouped into regions.
 
-# Pour une carte choropleth par régions (plus complexe sans GeoJSON customisé), 
-# nous allons simuler cela en utilisant la carte des USA et en colorant les états 
-# qui appartiennent à ces régions. Cela nécessite un mapping état-région.
+# For a choropleth map by region (more complex without a custom GeoJSON), 
+# we will simulate it by using the US map and coloring the states 
+# that belong to these regions. This requires a state-to-region mapping.
 
-# Mapping des états aux régions (simplifié pour l'exemple)
+# Mapping of states to regions (simplified for the example)
 state_to_region = {
     'ME': 'northeast', 'NH': 'northeast', 'VT': 'northeast', 'MA': 'northeast', 'RI': 'northeast', 'CT': 'northeast', 'NY': 'northeast', 'PA': 'northeast', 'NJ': 'northeast',
     'DE': 'southeast', 'MD': 'southeast', 'VA': 'southeast', 'NC': 'southeast', 'SC': 'southeast', 'GA': 'southeast', 'FL': 'southeast', 'AL': 'southeast', 'MS': 'southeast', 'LA': 'southeast', 'TN': 'southeast', 'KY': 'southeast', 'WV': 'southeast',
@@ -43,12 +43,12 @@ state_to_region = {
     'WA': 'northwest', 'OR': 'northwest', 'ID': 'northwest', 'MT': 'northwest', 'WY': 'northwest', 'ND': 'northwest', 'SD': 'northwest', 'NE': 'northwest', 'KS': 'northwest'
 }
 
-# Créer un DataFrame pour la carte choropleth par état
-# Nous allons attribuer la charge moyenne de la région à chaque état de cette région
+# Create a DataFrame for the choropleth map by state
+# We will assign the region's average charge to each state in that region
 state_data = pd.DataFrame(list(state_to_region.items()), columns=['State', 'Region'])
 state_data = pd.merge(state_data, region_avg_charges, on='Region', how='left')
 
-# Créer la carte choropleth
+# Create the choropleth map
 fig = px.choropleth(
     state_data,
     locations='State',
@@ -56,7 +56,7 @@ fig = px.choropleth(
     color='Average Charges',
     scope='usa',
     color_continuous_scale='Plasma',
-    title='Charges Moyennes d\'Assurance par Région aux USA',
+    title='Average Insurance Charges by Region in the USA',
     hover_name='Full Region Name',
     hover_data={'State': True, 'Region': False, 'Average Charges': ':, .2f'}
 )
@@ -65,15 +65,15 @@ fig.update_layout(
     geo_scope='usa',
     margin={"r":0,"t":50,"l":0,"b":0},
     coloraxis_colorbar=dict(
-        title="Charge Moyenne ($)",
+        title="Average Charge ($)",
         tickprefix="$"
     )
 )
 
-# Sauvegarder la carte interactive en HTML
+# Save the interactive map as HTML
 output_path = 'interactive_map_usa_regions.html'
-fig.write_html(output_path)
+fig.write_html(output_path, include_plotlyjs="cdn")
 
-print(f"✓ Carte interactive générée: {output_path}")
-print(f"Pour l'ouvrir, double-cliquez sur le fichier {output_path} ou ouvrez-le dans votre navigateur.")
+print(f"✓ Interactive map generated: {output_path}")
+print(f"To open it, double-click the file {output_path} or open it in your browser.")
 

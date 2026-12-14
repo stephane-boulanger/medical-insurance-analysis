@@ -130,11 +130,11 @@ def test_missing_values_are_filled(tmp_path):
     rows = [
         [20, "male", 22.0, 0, "no", "northwest", 2000.0],
         [40, "female", None, 1, "no", "northwest", 7000.0],
-        [60, "male", 34.0, 2, "yes", None, 45000.0],
+        [60, "male", 40.0, 2, "yes", None, 45000.0],
         [35, "female", 28.0, 3, "no", "southeast", 6000.0],
     ]
     cleaned = run_cleaning(tmp_path, make_raw(rows))
     assert len(cleaned) == 4
     assert cleaned.isnull().sum().sum() == 0
-    assert cleaned.loc[1, "bmi"] == 28.0  # median of 22, 34, 28
+    assert cleaned.loc[1, "bmi"] == 28.0  # median of 22, 40, 28 (their mean is 30)
     assert cleaned.loc[2, "region"] == "northwest"  # most frequent region

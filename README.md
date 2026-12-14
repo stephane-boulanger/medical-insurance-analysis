@@ -16,15 +16,15 @@ Figures computed by the pipeline on the cleaned dataset (1,337 policyholders aft
 - Mean charge is $13,279 for a median of $9,386: the distribution is strongly right-skewed.
 - Regional gaps are modest: from about $12,350 (southwest) to $14,735 (southeast).
 
-The full write-up is in [`outputs/insights_report.md`](outputs/insights_report.md) (French).
+The full write-up is in [`outputs/insights_report.md`](outputs/insights_report.md); it is generated from the data by `report.py`.
 
 ## Quick start
 
 Requires Python 3.11+ and `make`.
 
 ```bash
-make run         # creates .venv, installs dependencies, runs the 5 analysis steps (about 40 s the first time, install included)
-make test        # runs the tests of the cleaning step and of the dashboard figures (pytest)
+make run         # creates .venv, installs dependencies, runs the 5 analysis steps and writes the report
+make test        # runs the tests of the cleaning step, the dashboard figures and the report (pytest)
 make dashboard   # opens the interactive dashboard on http://localhost:8501
 ```
 
@@ -32,7 +32,7 @@ Without `make`:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-MPLBACKEND=Agg .venv/bin/python run_all.py
+MPLBACKEND=Agg .venv/bin/python run_all.py && .venv/bin/python report.py
 .venv/bin/python -m streamlit run dashboard_app.py
 ```
 
@@ -47,8 +47,9 @@ MPLBACKEND=Agg .venv/bin/python run_all.py
 | 5. Regional analysis | `scripts/5_regional_analysis.py` | 3 charts in `visualizations/regional/` |
 
 `run_all.py` runs the five steps in order and stops at the first failure. `dashboard_app.py` reads the cleaned
-data and adds filters (smoker, region, sex, age, BMI); the figures quoted in its text are computed by `insights.py`. `create_interactive_map_v2.py` builds a standalone
-Plotly map of average charges by US region.
+data and adds filters (smoker, region, sex, age, BMI). The figures quoted in its text are computed by
+`insights.py`, which `report.py` also uses to write the report. `create_interactive_map_v2.py` builds a
+standalone Plotly map of average charges by US region (the map loads Plotly from its CDN, so it needs a connection).
 
 ## Data
 
@@ -62,10 +63,12 @@ redistributed here with that attribution and is not covered by the MIT license b
 ## Limits
 
 - Descriptive analysis only: no predictive model is trained or evaluated.
-- Tests cover the cleaning step (duplicate removal, age and BMI categories, missing values) and the figures
-  quoted in the dashboard text (`insights.py`); the charts and the regional analysis are not tested.
-- Script output, chart labels and the insights report are in French, as delivered at the hackathon.
-  The original French README is kept as [`README.fr.md`](README.fr.md).
+- Tests cover the cleaning step (duplicate removal, age and BMI categories, missing values), the figures
+  quoted in the dashboard text (`insights.py`) and the consistency of the tracked report with the data;
+  the charts and the regional analysis are not tested.
+- The dashboard, the charts, the script output and the report are in English. Three documents from the hackathon
+  remain in French: [`README.fr.md`](README.fr.md), `GUIDE_STREAMLIT.md` and `GUIDE_VISUALISATIONS.md`; they describe
+  the project as delivered in October 2025 and are not kept up to date. Chart file names are still in French.
 
 ## License
 
@@ -74,4 +77,6 @@ Code: [MIT](LICENSE). Data: see [Data](#data).
 ## Changes since the hackathon
 
 December 2026 maintenance, on top of the original history: dependency ranges updated (the pipeline now runs on
-current pandas and Matplotlib), one-command launch, English README.
+current pandas and Matplotlib), one-command launch, English README, tests, dashboard figures computed from the
+data, and English labels. The French report delivered at the hackathon was replaced by a generated English report;
+it contained figures that the data does not support and remains available in the git history.
