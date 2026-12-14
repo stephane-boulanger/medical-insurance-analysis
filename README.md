@@ -9,6 +9,16 @@ Hackathon #1 of the PST&B / Developers Institute "Gen AI & Machine Learning" boo
 
 ![Streamlit dashboard](docs/dashboard.png)
 
+## Explore the dashboard
+
+- **Overview** compares charges by smoker status across the full sample. Filter the observations below
+  by smoker status, region, sex, age and BMI. Use **Reset filters** to restore the full sample.
+- **Profile explorer** estimates a charge using the trees fitted on all rows. It compares the result
+  with people of the same smoker status within five years of age and three BMI points, including
+  the endpoints. With fewer than ten matches, it reports only the count. This is not a pricing tool.
+- **Model** compares the three models on held-out folds. Inspect the predictions, absolute errors
+  and permutation importance. Overview filters do not change the training sample or the evaluation.
+
 ## What it shows
 
 Figures computed by the pipeline on the cleaned dataset (1,337 policyholders after removing one duplicate):
@@ -63,8 +73,8 @@ MPLBACKEND=Agg .venv/bin/python run_all.py && .venv/bin/python report.py && .ven
 | 5. Regional analysis | `scripts/5_regional_analysis.py` | 3 charts in `visualizations/regional/` |
 
 `run_all.py` runs the five steps in order and stops at the first failure. `dashboard_app.py` reads the cleaned
-data and adds filters (smoker, region, sex, age, BMI). The figures quoted in its text are computed by
-`insights.py`, which `report.py` also uses to write the report. `create_interactive_map_v2.py` builds a
+data and caches the full-sample fit and cross-validation separately. The dashboard and `report.py`
+share descriptive figures from `insights.py`. `create_interactive_map_v2.py` builds a
 standalone Plotly map of average charges by US region (the map loads Plotly from its CDN, so it needs a connection).
 
 ## Data
@@ -82,7 +92,8 @@ redistributed here with that attribution and is not covered by the MIT license b
   cross-validated estimates on that dataset only (see the limits in `outputs/model_results.md`).
 - Tests cover the cleaning step (duplicate removal, age and BMI categories, missing values), the figures
   quoted in the dashboard text (`insights.py`), the consistency of the tracked report with the data and the
-  model evaluation; the charts and the regional analysis are not tested.
+  model evaluation. AppTest covers profile changes, sparse matches, model values and filter recovery.
+  The tests do not check chart layout or the regional analysis script.
 - The dashboard, the charts, the script output and the report are in English. Three documents from the hackathon
   remain in French: [`README.fr.md`](README.fr.md), `GUIDE_STREAMLIT.md` and `GUIDE_VISUALISATIONS.md`; they describe
   the project as delivered in October 2025 and are not kept up to date. Chart file names are still in French.
@@ -96,5 +107,6 @@ Code: [MIT](LICENSE). Data: see [Data](#data).
 December 2026 maintenance, on top of the original history: dependency ranges updated (the pipeline now runs on
 current pandas and Matplotlib), one-command launch, English README, tests, dashboard figures computed from the
 data, English labels, a cross-validated model, continuous integration (tests and the full pipeline on
-Python 3.11 and 3.14), and a plainer dashboard (colour-blind-safe colours, no decorative icons). The French report delivered at the hackathon was replaced by a generated English report;
-it contained figures that the data does not support and remains available in the git history.
+Python 3.11 and 3.14), and a dashboard with a profile explorer and model diagnostics. The French report delivered
+at the hackathon was replaced by a generated English report because
+it contained figures unsupported by the data. The original remains available in the git history.
