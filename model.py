@@ -133,7 +133,7 @@ def build_results(df):
         "|---|---|",
     ]
     lines += [f"| {name} | {money(value)} |" for name, value in importance.items()]
-    lines += ["", "A value close to zero, positive or negative, means the model does not rely on the variable."]
+    lines += ["", "A value near zero means that shuffling the variable had little effect on average MAE across these folds. Individual predictions can still change."]
     lines += [
         "",
         "## Where the trees are wrong",
