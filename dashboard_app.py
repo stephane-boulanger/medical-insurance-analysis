@@ -444,10 +444,11 @@ with tab3:
 with tab4:
     st.header("💡 Insights Clés et Recommandations")
     
-    st.caption(f"Chiffres calculés sur l'ensemble des {ins['count']:,} assurés, hors filtres.")
+    st.caption(f"Chiffres calculés sur l'ensemble des {ins['count']:,} assurés, hors filtres. "
+               "Associations observées dans les données: elles ne démontrent pas un lien de cause à effet.")
 
-    # Top 5 Facteurs
-    st.subheader("🎯 Top 5 des Facteurs d'Influence")
+    # Facteurs étudiés
+    st.subheader("🎯 Facteurs Étudiés")
     
     col1, col2 = st.columns([1, 2])
     
@@ -464,22 +465,22 @@ with tab4:
     
     with col2:
         st.markdown(f"""
-        **1. Statut Fumeur** (Impact: +\\${ins['smoker_gap']:,.0f} / +{ins['smoker_gap_pct']:.0f}%)
+        **Statut Fumeur** (Écart observé: +\\${ins['smoker_gap']:,.0f} / +{ins['smoker_gap_pct']:.0f}%)
         - Les fumeurs coûtent {ins['smoker_ratio']:.1f}x plus cher
         - Représentent {ins['smoker_population_share']:.1f}% de la population mais {ins['smoker_cost_share']:.0f}% des coûts
         
-        **2. Âge** (Progression: +{ins['age_progression_pct']:.0f}%)
+        **Âge** (Progression: +{ins['age_progression_pct']:.0f}%)
         - Charge moyenne des {ins['oldest_age_category']} ans comparée à celle des {ins['youngest_age_category']} ans
         
-        **3. BMI** (Obésité: +{ins['obesity_gap_pct']:.0f}%)
+        **BMI** (Obésité: +{ins['obesity_gap_pct']:.0f}%)
         - Charge moyenne avec un IMC de 30 ou plus, comparée au reste des assurés
         - Chez les fumeurs: \\${ins['smoker_obese_mean']:,.0f} avec obésité, \\${ins['smoker_not_obese_mean']:,.0f} sans
         
-        **4. Région** (Écart: \\${ins['region_gap']:,.0f})
+        **Région** (Écart: \\${ins['region_gap']:,.0f})
         - {ins['most_expensive_region'].capitalize()}: charge moyenne la plus élevée
         - {ins['least_expensive_region'].capitalize()}: charge moyenne la plus basse
         
-        **5. Nombre d'Enfants** (Impact faible)
+        **Nombre d'Enfants**
         - Corrélation très faible ({corr['children']:.3f})
         """)
     
@@ -494,8 +495,7 @@ with tab4:
             'Ajustements régionaux',
             'Offres bas risque'
         ],
-        'Priorité': ['Haute', 'Haute', 'Moyenne', 'Moyenne', 'Haute'],
-        'Délai': ['Immédiat', '6 mois', '1 an', 'Immédiat', '3 mois']
+        'Priorité': ['Haute', 'Haute', 'Moyenne', 'Moyenne', 'Haute']
     })
     
     st.dataframe(recommendations, use_container_width=True)
@@ -524,8 +524,8 @@ with tab4:
         st.markdown(f"""
         **🟡 Risque Modéré**
         - Fumeur: NON
-        - Âge: 35-50 ans
-        - IMC: 25-35
+        - Âge: 35-50 ans (bornes incluses)
+        - IMC: 25-35 (bornes incluses)
         {profile_charges('moderate')}
         - Action: Primes standard
         """)
@@ -535,7 +535,7 @@ with tab4:
         **🟢 Bas Risque**
         - Fumeur: NON
         - Âge: < 35 ans
-        - IMC: 18.5-25
+        - IMC: 18.5 ≤ IMC < 25
         {profile_charges('low')}
         - Action: Primes attractives
         """)
