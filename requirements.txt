@@ -8,3 +8,5 @@ scikit-learn>=1.5,<2
 # Interactive dashboard and map (dashboard_app.py, create_interactive_map*.py)
 streamlit>=1.40,<2
 plotly>=5.24,<8
+# Tests (make test)
+pytest>=8,<10
