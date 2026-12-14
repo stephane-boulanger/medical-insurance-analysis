@@ -76,6 +76,32 @@ def test_risk_profiles(small):
     assert profiles["low"] == {"count": 1, "min": 1000, "median": 1000, "max": 1000}
 
 
+def test_risk_profile_statistics_and_boundaries(small):
+    extra = pd.DataFrame(
+        [
+            # high risk: smoker, age > 45, BMI > 30
+            (46, 30.1, 0, "yes", "southeast", 30000.0, "46-55"),
+            (64, 40.0, 0, "yes", "southeast", 50000.0, "56+"),
+            (45, 40.0, 0, "yes", "southeast", 99000.0, "36-45"),  # age 45 excluded
+            (50, 30.0, 0, "yes", "southeast", 99000.0, "46-55"),  # BMI 30 excluded
+            # moderate risk: non-smoker, 35 <= age <= 50, 25 <= BMI <= 35
+            (35, 25.0, 0, "no", "northwest", 5000.0, "26-35"),
+            (50, 35.0, 0, "no", "northwest", 9000.0, "46-55"),
+            (51, 30.0, 0, "no", "northwest", 99000.0, "46-55"),  # age 51 excluded
+            # low risk: non-smoker, age < 35, 18.5 <= BMI < 25
+            (34, 18.5, 0, "no", "northeast", 2000.0, "26-35"),
+            (34, 24.99, 0, "no", "northeast", 6000.0, "26-35"),
+            (34, 25.0, 0, "no", "northeast", 99000.0, "26-35"),  # BMI 25 excluded
+            (35, 22.0, 0, "no", "northeast", 99000.0, "26-35"),  # age 35 excluded
+        ],
+        columns=small.columns,
+    )
+    profiles = compute_insights(pd.concat([small, extra], ignore_index=True))["profiles"]
+    assert profiles["high"] == {"count": 3, "min": 20000, "median": 30000, "max": 50000}
+    assert profiles["moderate"] == {"count": 3, "min": 3000, "median": 5000, "max": 9000}
+    assert profiles["low"] == {"count": 3, "min": 1000, "median": 2000, "max": 6000}
+
+
 def test_dashboard_runs_and_shows_computed_figures(monkeypatch):
     from streamlit.testing.v1 import AppTest
 
