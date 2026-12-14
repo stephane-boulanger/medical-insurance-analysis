@@ -76,7 +76,7 @@ def build_report(df):
         "## Dataset",
         f"{ins['count']:,} policyholders after removing one duplicate row from the public "
         "*Medical Cost Personal Datasets* file. Seven original variables: age, sex, BMI, number of children, "
-        "smoker status, US region and annual charges.",
+        "smoker status, US region and charges.",
         table(
             ["Charges", "Value"],
             [
@@ -115,7 +115,7 @@ def build_report(df):
         "their share of smokers, so this gap is not a pure regional effect.",
         table(["Region", "Policyholders", "Mean charge", "Median charge", "Smokers"], region_rows),
         "## Number of children",
-        f"Correlation with charges: {corr['children']:.3f}, the weakest of the variables studied.",
+        f"Correlation with charges: {corr['children']:.3f}, the weakest of the four correlations reported here.",
         table(["Children", "Policyholders", "Mean charge", "Median charge"], group_rows(df, "children")),
         "## Risk profiles",
         "Three profiles defined by simple rules, with the charges observed for each.",
