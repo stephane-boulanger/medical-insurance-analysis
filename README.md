@@ -2,7 +2,8 @@
 
 Exploratory analysis of what drives individual medical insurance charges in the US, with a five-step Python
 pipeline and an interactive Streamlit dashboard. Group project built in two days (22–23 October 2025) for
-Hackathon #1 of the PST&B / Developers Institute "Gen AI & Machine Learning" bootcamp.
+Hackathon #1 of the PST&B / Developers Institute "Gen AI & Machine Learning" bootcamp, with
+[@mehdialajhoury](https://github.com/mehdialajhoury).
 
 ![Streamlit dashboard](docs/dashboard.png)
 
@@ -54,6 +55,10 @@ Plotly map of average charges by US region.
 `data/insurance.csv` is the public *Medical Cost Personal Datasets* file (1,338 rows, 7 columns: age, sex, BMI,
 children, smoker, region, charges). It contains no names or identifiers.
 
+Source: [Kaggle, `mirichoi0218/insurance`](https://www.kaggle.com/datasets/mirichoi0218/insurance), published by
+Miri Choi. Kaggle lists its license as "Database: Open Database, Contents: Database Contents". The file is
+redistributed here with that attribution and is not covered by the MIT license below.
+
 ## Limits
 
 - Descriptive analysis only: no predictive model is trained or evaluated.
@@ -61,6 +66,10 @@ children, smoker, region, charges). It contains no names or identifiers.
   the charts, the regional analysis and the dashboard are not tested.
 - Script output, chart labels and the insights report are in French, as delivered at the hackathon.
   The original French README is kept as [`README.fr.md`](README.fr.md).
+
+## License
+
+Code: [MIT](LICENSE). Data: see [Data](#data).
 
 ## Changes since the hackathon
 
