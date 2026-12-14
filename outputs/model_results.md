@@ -33,7 +33,7 @@ Rise in MAE on the held-out fold when the values of one variable are shuffled, a
 | region | $35 |
 | sex | -$7 |
 
-A value close to zero, positive or negative, means the model does not rely on the variable.
+A value near zero means that shuffling the variable had little effect on average MAE across these folds. Individual predictions can still change.
 
 ## Where the trees are wrong
 
