@@ -112,7 +112,27 @@ def test_dashboard_runs_and_shows_computed_figures(monkeypatch):
     text = "\n".join(block.value for block in app.markdown)
     assert f"{ins['smoker_ratio']:.1f}x more</strong>" in text
     assert f"{ins['smoker_cost_share']:.0f}% of total charges" in text
-    assert f"{ins['count']:,} policyholders after cleaning" in text
+    captions = "\n".join(block.value for block in app.caption)
+    assert f"{ins['count']:,} policyholders after cleaning" in captions
+
+
+def test_dashboard_handles_filters_that_match_no_row(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.chdir(REPO)
+    app = AppTest.from_file(str(REPO / "dashboard_app.py"), default_timeout=120).run()
+    smoker_filter = app.sidebar.multiselect[0]
+
+    smoker_filter.set_value([]).run()
+    assert not app.exception
+    assert len(app.warning) == 1
+    assert not app.metric
+    assert "nan" not in "\n".join(block.value for block in app.markdown)
+
+    app.sidebar.multiselect[0].set_value(["yes"]).run()
+    assert not app.exception
+    assert not app.warning
+    assert app.metric[0].value == "274"
 
 
 def test_tracked_report_matches_the_data(monkeypatch):
