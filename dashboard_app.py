@@ -143,6 +143,10 @@ df_filtered = df[
 st.sidebar.markdown("---")
 st.sidebar.markdown(f"**Rows shown:** {len(df_filtered):,} / {len(df):,} policyholders")
 
+if df_filtered.empty:
+    st.warning("No policyholder matches these filters. Widen the filters in the sidebar to see the charts.")
+    st.stop()
+
 # ============================================================================
 # MAIN KPIS
 # ============================================================================
