@@ -104,7 +104,7 @@ def build_results(df):
         "",
         "## Setup",
         "",
-        f"- Target: annual charges. Predictors: the six original variables ({', '.join(FEATURES)}).",
+        f"- Target: charges. Predictors: the six original variables ({', '.join(FEATURES)}).",
         f"- {len(df):,} policyholders, {N_SPLITS}-fold cross-validation (shuffled, fixed seed), the same folds for every model.",
         "- scikit-learn default hyperparameters, no tuning.",
         "",
