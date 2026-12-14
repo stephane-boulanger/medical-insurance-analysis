@@ -1,7 +1,7 @@
 # Medical insurance cost analysis
 
-Exploratory analysis of what drives individual medical insurance charges in the US, with a five-step Python
-pipeline and an interactive Streamlit dashboard. Group project built in two days (22–23 October 2025) for
+Analysis of individual medical insurance charges in the US: a five-step Python pipeline, a cross-validated
+model and an interactive Streamlit dashboard. Group project built in two days (22–23 October 2025) for
 Hackathon #1 of the PST&B / Developers Institute "Gen AI & Machine Learning" bootcamp, with
 [@mehdialajhoury](https://github.com/mehdialajhoury).
 
@@ -18,13 +18,27 @@ Figures computed by the pipeline on the cleaned dataset (1,337 policyholders aft
 
 The full write-up is in [`outputs/insights_report.md`](outputs/insights_report.md); it is generated from the data by `report.py`.
 
+## Model
+
+`model.py` predicts charges from the six original variables and compares three models with the same 5-fold
+cross-validation, scikit-learn defaults and no tuning:
+
+| Model | Mean absolute error | R² |
+|---|---|---|
+| Mean baseline | about $9,100 | -0.01 |
+| Linear regression | about $4,200 | 0.74 |
+| Gradient-boosted trees | about $2,500 | 0.85 |
+
+Smoker status is by far the variable the tree model relies on most, then age and BMI. Full results, error by
+group and limits: [`outputs/model_results.md`](outputs/model_results.md), written by `make run`.
+
 ## Quick start
 
 Requires Python 3.11+ and `make`.
 
 ```bash
-make run         # creates .venv, installs dependencies, runs the 5 analysis steps and writes the report
-make test        # runs the tests of the cleaning step, the dashboard figures and the report (pytest)
+make run         # creates .venv, installs dependencies, runs the 5 analysis steps, the report and the model
+make test        # runs the tests of the cleaning step, the dashboard figures, the report and the model (pytest)
 make dashboard   # opens the interactive dashboard on http://localhost:8501
 ```
 
@@ -32,7 +46,7 @@ Without `make`:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-MPLBACKEND=Agg .venv/bin/python run_all.py && .venv/bin/python report.py
+MPLBACKEND=Agg .venv/bin/python run_all.py && .venv/bin/python report.py && .venv/bin/python model.py
 .venv/bin/python -m streamlit run dashboard_app.py
 ```
 
@@ -62,10 +76,11 @@ redistributed here with that attribution and is not covered by the MIT license b
 
 ## Limits
 
-- Descriptive analysis only: no predictive model is trained or evaluated.
+- One public dataset of 1,337 rows: the analysis describes associations, and the model errors are
+  cross-validated estimates on that dataset only (see the limits in `outputs/model_results.md`).
 - Tests cover the cleaning step (duplicate removal, age and BMI categories, missing values), the figures
-  quoted in the dashboard text (`insights.py`) and the consistency of the tracked report with the data;
-  the charts and the regional analysis are not tested.
+  quoted in the dashboard text (`insights.py`), the consistency of the tracked report with the data and the
+  model evaluation; the charts and the regional analysis are not tested.
 - The dashboard, the charts, the script output and the report are in English. Three documents from the hackathon
   remain in French: [`README.fr.md`](README.fr.md), `GUIDE_STREAMLIT.md` and `GUIDE_VISUALISATIONS.md`; they describe
   the project as delivered in October 2025 and are not kept up to date. Chart file names are still in French.
@@ -78,5 +93,5 @@ Code: [MIT](LICENSE). Data: see [Data](#data).
 
 December 2026 maintenance, on top of the original history: dependency ranges updated (the pipeline now runs on
 current pandas and Matplotlib), one-command launch, English README, tests, dashboard figures computed from the
-data, and English labels. The French report delivered at the hackathon was replaced by a generated English report;
+data, English labels, and a cross-validated model. The French report delivered at the hackathon was replaced by a generated English report;
 it contained figures that the data does not support and remains available in the git history.
