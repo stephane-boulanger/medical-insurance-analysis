@@ -2,17 +2,17 @@
 1. EXPLORATORY DATA ANALYSIS (EDA)
 ===================================
 
-Ce script effectue une analyse exploratoire complète du dataset d'assurance médicale.
+This script performs a complete exploratory analysis of the medical insurance dataset.
 
-Objectifs:
-- Comprendre la structure des données
-- Identifier les distributions des variables
-- Détecter les valeurs manquantes et outliers
-- Calculer les statistiques descriptives
-- Créer des visualisations initiales
+Objectives:
+- Understand the structure of the data
+- Identify the distributions of the variables
+- Detect missing values and outliers
+- Compute descriptive statistics
+- Create initial visualizations
 
-Auteur: Data Analysis Team
-Date: Octobre 2025
+Author: Data Analysis Team
+Date: October 2025
 """
 
 import pandas as pd
@@ -26,123 +26,123 @@ plt.style.use('seaborn-v0_8-darkgrid')
 sns.set_palette("husl")
 pd.set_option('display.max_columns', None)
 
-# Chemins
+# Paths
 DATA_PATH = '../data/insurance.csv'
 OUTPUT_DIR = '../visualizations/eda'
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 print("="*80)
-print("ANALYSE EXPLORATOIRE DES DONNÉES (EDA)")
+print("EXPLORATORY DATA ANALYSIS (EDA)")
 print("="*80)
 
 # ============================================================================
-# 1. CHARGEMENT DES DONNÉES
+# 1. LOADING THE DATA
 # ============================================================================
 
-print("\n1. CHARGEMENT DES DONNÉES")
+print("\n1. LOADING THE DATA")
 print("-" * 40)
 
 df = pd.read_csv(DATA_PATH)
-print(f"✓ Dataset chargé avec succès!")
-print(f"  - Lignes: {df.shape[0]}")
-print(f"  - Colonnes: {df.shape[1]}")
+print(f"✓ Dataset loaded successfully!")
+print(f"  - Rows: {df.shape[0]}")
+print(f"  - Columns: {df.shape[1]}")
 print(f"  - Variables: {list(df.columns)}")
 
 # ============================================================================
-# 2. APERÇU DES DONNÉES
+# 2. DATA PREVIEW
 # ============================================================================
 
-print("\n2. APERÇU DES DONNÉES")
+print("\n2. DATA PREVIEW")
 print("-" * 40)
-print("\nPremières lignes:")
+print("\nFirst rows:")
 print(df.head(10))
 
-print("\nDernières lignes:")
+print("\nLast rows:")
 print(df.tail(5))
 
 # ============================================================================
-# 3. INFORMATIONS SUR LES TYPES DE DONNÉES
+# 3. DATA TYPE INFORMATION
 # ============================================================================
 
-print("\n3. TYPES DE DONNÉES")
+print("\n3. DATA TYPES")
 print("-" * 40)
 print(df.info())
 
-print("\nTypes de données par colonne:")
+print("\nData types by column:")
 print(df.dtypes)
 
 # ============================================================================
-# 4. STATISTIQUES DESCRIPTIVES
+# 4. DESCRIPTIVE STATISTICS
 # ============================================================================
 
-print("\n4. STATISTIQUES DESCRIPTIVES")
+print("\n4. DESCRIPTIVE STATISTICS")
 print("-" * 40)
 
-# Variables numériques
-print("\nVariables numériques:")
+# Numerical variables
+print("\nNumerical variables:")
 print(df.describe())
 
-# Variables catégorielles
-print("\nVariables catégorielles:")
+# Categorical variables
+print("\nCategorical variables:")
 categorical_cols = df.select_dtypes(include=['object']).columns
 for col in categorical_cols:
     print(f"\n{col.upper()}:")
     print(df[col].value_counts())
-    print(f"Pourcentage:")
+    print(f"Percentage:")
     print(df[col].value_counts(normalize=True).mul(100).round(2))
 
 # ============================================================================
-# 5. VALEURS MANQUANTES
+# 5. MISSING VALUES
 # ============================================================================
 
-print("\n5. ANALYSE DES VALEURS MANQUANTES")
+print("\n5. MISSING VALUES ANALYSIS")
 print("-" * 40)
 
 missing = df.isnull().sum()
 missing_pct = (df.isnull().sum() / len(df)) * 100
 
 missing_df = pd.DataFrame({
-    'Colonne': missing.index,
-    'Valeurs Manquantes': missing.values,
-    'Pourcentage (%)': missing_pct.values
+    'Column': missing.index,
+    'Missing Values': missing.values,
+    'Percentage (%)': missing_pct.values
 })
 
 print(missing_df)
 
 if missing.sum() == 0:
-    print("\n✓ Aucune valeur manquante détectée!")
+    print("\n✓ No missing values detected!")
 else:
-    print(f"\n⚠ Total de valeurs manquantes: {missing.sum()}")
+    print(f"\nTotal missing values: {missing.sum()}")
 
 # ============================================================================
-# 6. VALEURS DUPLIQUÉES
+# 6. DUPLICATED VALUES
 # ============================================================================
 
-print("\n6. ANALYSE DES DOUBLONS")
+print("\n6. DUPLICATES ANALYSIS")
 print("-" * 40)
 
 duplicates = df.duplicated().sum()
-print(f"Nombre de lignes dupliquées: {duplicates}")
+print(f"Number of duplicated rows: {duplicates}")
 
 if duplicates > 0:
-    print(f"Pourcentage: {(duplicates/len(df))*100:.2f}%")
+    print(f"Percentage: {(duplicates/len(df))*100:.2f}%")
 else:
-    print("✓ Aucun doublon détecté!")
+    print("✓ No duplicates detected!")
 
 # ============================================================================
-# 7. ANALYSE DE LA VARIABLE CIBLE (CHARGES)
+# 7. TARGET VARIABLE ANALYSIS (CHARGES)
 # ============================================================================
 
-print("\n7. ANALYSE DE LA VARIABLE CIBLE: CHARGES")
+print("\n7. TARGET VARIABLE ANALYSIS: CHARGES")
 print("-" * 40)
 
-print(f"Moyenne: ${df['charges'].mean():.2f}")
-print(f"Médiane: ${df['charges'].median():.2f}")
-print(f"Écart-type: ${df['charges'].std():.2f}")
+print(f"Mean: ${df['charges'].mean():.2f}")
+print(f"Median: ${df['charges'].median():.2f}")
+print(f"Standard deviation: ${df['charges'].std():.2f}")
 print(f"Minimum: ${df['charges'].min():.2f}")
 print(f"Maximum: ${df['charges'].max():.2f}")
-print(f"Skewness (asymétrie): {df['charges'].skew():.2f}")
-print(f"Kurtosis (aplatissement): {df['charges'].kurtosis():.2f}")
+print(f"Skewness: {df['charges'].skew():.2f}")
+print(f"Kurtosis: {df['charges'].kurtosis():.2f}")
 
 # Quartiles
 print(f"\nQuartiles:")
@@ -151,10 +151,10 @@ print(f"  Q2 (50%): ${df['charges'].quantile(0.50):.2f}")
 print(f"  Q3 (75%): ${df['charges'].quantile(0.75):.2f}")
 
 # ============================================================================
-# 8. DÉTECTION DES OUTLIERS
+# 8. OUTLIER DETECTION
 # ============================================================================
 
-print("\n8. DÉTECTION DES OUTLIERS (Méthode IQR)")
+print("\n8. OUTLIER DETECTION (IQR method)")
 print("-" * 40)
 
 for col in ['age', 'bmi', 'charges']:
@@ -170,28 +170,28 @@ for col in ['age', 'bmi', 'charges']:
     print(f"  Q1: {Q1:.2f}")
     print(f"  Q3: {Q3:.2f}")
     print(f"  IQR: {IQR:.2f}")
-    print(f"  Limites: [{lower_bound:.2f}, {upper_bound:.2f}]")
+    print(f"  Bounds: [{lower_bound:.2f}, {upper_bound:.2f}]")
     print(f"  Outliers: {len(outliers)} ({len(outliers)/len(df)*100:.2f}%)")
 
 # ============================================================================
-# 9. VISUALISATIONS EDA
+# 9. EDA VISUALIZATIONS
 # ============================================================================
 
-print("\n9. GÉNÉRATION DES VISUALISATIONS")
+print("\n9. GENERATING VISUALIZATIONS")
 print("-" * 40)
 
-# Visualisation 1: Distribution de la variable cible
+# Visualization 1: Distribution of the target variable
 fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
-# Histogramme
+# Histogram
 axes[0].hist(df['charges'], bins=50, edgecolor='black', alpha=0.7, color='steelblue')
 axes[0].axvline(df['charges'].mean(), color='red', linestyle='--', linewidth=2, 
-                label=f'Moyenne: ${df["charges"].mean():.0f}')
+                label=f'Mean: ${df["charges"].mean():.0f}')
 axes[0].axvline(df['charges'].median(), color='green', linestyle='--', linewidth=2,
-                label=f'Médiane: ${df["charges"].median():.0f}')
+                label=f'Median: ${df["charges"].median():.0f}')
 axes[0].set_xlabel('Charges ($)', fontsize=12, fontweight='bold')
-axes[0].set_ylabel('Fréquence', fontsize=12, fontweight='bold')
-axes[0].set_title('Distribution des Charges Médicales', fontsize=14, fontweight='bold')
+axes[0].set_ylabel('Frequency', fontsize=12, fontweight='bold')
+axes[0].set_title('Distribution of Medical Charges', fontsize=14, fontweight='bold')
 axes[0].legend()
 axes[0].grid(True, alpha=0.3)
 
@@ -199,22 +199,22 @@ axes[0].grid(True, alpha=0.3)
 axes[1].boxplot(df['charges'], vert=True, patch_artist=True,
                 boxprops=dict(facecolor='lightblue', alpha=0.7))
 axes[1].set_ylabel('Charges ($)', fontsize=12, fontweight='bold')
-axes[1].set_title('Boxplot des Charges', fontsize=14, fontweight='bold')
+axes[1].set_title('Boxplot of Charges', fontsize=14, fontweight='bold')
 axes[1].grid(True, alpha=0.3, axis='y')
 
-# Distribution log
+# Log distribution
 axes[2].hist(np.log10(df['charges']), bins=50, edgecolor='black', alpha=0.7, color='coral')
 axes[2].set_xlabel('Log10(Charges)', fontsize=12, fontweight='bold')
-axes[2].set_ylabel('Fréquence', fontsize=12, fontweight='bold')
-axes[2].set_title('Distribution Log des Charges', fontsize=14, fontweight='bold')
+axes[2].set_ylabel('Frequency', fontsize=12, fontweight='bold')
+axes[2].set_title('Log Distribution of Charges', fontsize=14, fontweight='bold')
 axes[2].grid(True, alpha=0.3)
 
 plt.tight_layout()
 plt.savefig(f'{OUTPUT_DIR}/01_distribution_charges.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Sauvegardé: 01_distribution_charges.png")
+print("✓ Saved: 01_distribution_charges.png")
 
-# Visualisation 2: Distribution des variables numériques
+# Visualization 2: Distribution of numerical variables
 fig, axes = plt.subplots(2, 3, figsize=(18, 10))
 axes = axes.flatten()
 
@@ -222,12 +222,12 @@ numerical_cols = ['age', 'bmi', 'children']
 colors = ['skyblue', 'lightgreen', 'salmon']
 
 for idx, (col, color) in enumerate(zip(numerical_cols, colors)):
-    # Histogramme
+    # Histogram
     axes[idx].hist(df[col], bins=30, edgecolor='black', alpha=0.7, color=color)
     axes[idx].axvline(df[col].mean(), color='red', linestyle='--', linewidth=2,
-                     label=f'Moyenne: {df[col].mean():.2f}')
+                     label=f'Mean: {df[col].mean():.2f}')
     axes[idx].set_xlabel(col.upper(), fontsize=12, fontweight='bold')
-    axes[idx].set_ylabel('Fréquence', fontsize=12, fontweight='bold')
+    axes[idx].set_ylabel('Frequency', fontsize=12, fontweight='bold')
     axes[idx].set_title(f'Distribution: {col.upper()}', fontsize=12, fontweight='bold')
     axes[idx].legend()
     axes[idx].grid(True, alpha=0.3)
@@ -242,9 +242,9 @@ for idx, (col, color) in enumerate(zip(numerical_cols, colors)):
 plt.tight_layout()
 plt.savefig(f'{OUTPUT_DIR}/02_distribution_variables_numeriques.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Sauvegardé: 02_distribution_variables_numeriques.png")
+print("✓ Saved: 02_distribution_variables_numeriques.png")
 
-# Visualisation 3: Distribution des variables catégorielles
+# Visualization 3: Distribution of categorical variables
 fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
 categorical_cols = ['sex', 'smoker', 'region']
@@ -254,11 +254,11 @@ for idx, (col, color) in enumerate(zip(categorical_cols, colors_cat)):
     counts = df[col].value_counts()
     axes[idx].bar(counts.index, counts.values, edgecolor='black', alpha=0.7, color=color)
     axes[idx].set_xlabel(col.upper(), fontsize=12, fontweight='bold')
-    axes[idx].set_ylabel('Nombre d\'observations', fontsize=12, fontweight='bold')
+    axes[idx].set_ylabel('Number of observations', fontsize=12, fontweight='bold')
     axes[idx].set_title(f'Distribution: {col.upper()}', fontsize=14, fontweight='bold')
     axes[idx].grid(True, alpha=0.3, axis='y')
     
-    # Ajouter les valeurs sur les barres
+    # Add the values on the bars
     for i, v in enumerate(counts.values):
         axes[idx].text(i, v + max(counts.values)*0.02, str(v), 
                       ha='center', va='bottom', fontsize=10, fontweight='bold')
@@ -266,25 +266,25 @@ for idx, (col, color) in enumerate(zip(categorical_cols, colors_cat)):
 plt.tight_layout()
 plt.savefig(f'{OUTPUT_DIR}/03_distribution_variables_categorielles.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Sauvegardé: 03_distribution_variables_categorielles.png")
+print("✓ Saved: 03_distribution_variables_categorielles.png")
 
 # ============================================================================
-# 10. RÉSUMÉ EDA
+# 10. EDA SUMMARY
 # ============================================================================
 
 print("\n" + "="*80)
-print("RÉSUMÉ DE L'ANALYSE EXPLORATOIRE")
+print("EXPLORATORY ANALYSIS SUMMARY")
 print("="*80)
 
-print(f"\n✓ Dataset: {df.shape[0]} lignes × {df.shape[1]} colonnes")
-print(f"✓ Valeurs manquantes: {missing.sum()}")
-print(f"✓ Doublons: {duplicates}")
-print(f"✓ Variables numériques: {len(df.select_dtypes(include=[np.number]).columns)}")
-print(f"✓ Variables catégorielles: {len(categorical_cols)}")
-print(f"✓ Visualisations créées: 3")
-print(f"\n✓ Fichiers sauvegardés dans: {OUTPUT_DIR}/")
+print(f"\n✓ Dataset: {df.shape[0]} rows × {df.shape[1]} columns")
+print(f"✓ Missing values: {missing.sum()}")
+print(f"✓ Duplicates: {duplicates}")
+print(f"✓ Numerical variables: {len(df.select_dtypes(include=[np.number]).columns)}")
+print(f"✓ Categorical variables: {len(categorical_cols)}")
+print(f"✓ Visualizations created: 3")
+print(f"\n✓ Files saved in: {OUTPUT_DIR}/")
 
 print("\n" + "="*80)
-print("EDA TERMINÉE AVEC SUCCÈS!")
+print("EDA COMPLETED SUCCESSFULLY!")
 print("="*80)
 

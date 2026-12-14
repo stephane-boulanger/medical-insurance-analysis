@@ -38,7 +38,7 @@ env/
 .ipynb_checkpoints
 *.ipynb
 
-# Data files (optionnel - décommenter si vous ne voulez pas versionner les données générées)
+# Data files (optional - uncomment to stop tracking the generated data)
 # data/insurance_clean.csv
 # data/insurance_clean_essential.csv
 

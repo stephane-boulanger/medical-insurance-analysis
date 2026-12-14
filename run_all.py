@@ -1,10 +1,10 @@
 """
-RUN ALL - PIPELINE COMPLET D'ANALYSE
+RUN ALL - COMPLETE ANALYSIS PIPELINE
 ======================================
 
-Ce script exécute toutes les étapes de l'analyse dans l'ordre.
+This script runs all the analysis steps in order.
 
-Étapes:
+Steps:
 1. Exploratory Data Analysis (EDA)
 2. Data Preprocessing
 3. Feature Exploration
@@ -14,8 +14,8 @@ Ce script exécute toutes les étapes de l'analyse dans l'ordre.
 Usage:
     python run_all.py
 
-Auteur: Data Analysis Team
-Date: Octobre 2025
+Author: Data Analysis Team
+Date: October 2025
 """
 
 import subprocess
@@ -25,72 +25,72 @@ import os
 
 def run_script(script_path, script_name):
     """
-    Exécute un script Python et affiche le résultat.
+    Runs a Python script and displays the result.
     
     Args:
-        script_path (str): Chemin vers le script
-        script_name (str): Nom du script pour l'affichage
+        script_path (str): Path to the script
+        script_name (str): Script name for display
     """
     print("\n" + "="*80)
-    print(f"EXÉCUTION: {script_name}")
+    print(f"RUNNING: {script_name}")
     print("="*80)
     
     start_time = time.time()
     
     try:
-        # Changer le répertoire de travail vers scripts/
+        # Change the working directory to scripts/
         original_dir = os.getcwd()
         os.chdir('scripts')
         
-        # Exécuter le script
+        # Run the script
         result = subprocess.run([sys.executable, os.path.basename(script_path)], 
                               capture_output=False, 
                               text=True,
                               check=True)
         
-        # Retourner au répertoire original
+        # Return to the original directory
         os.chdir(original_dir)
         
         elapsed_time = time.time() - start_time
         
         print("\n" + "-"*80)
-        print(f"✓ {script_name} terminé avec succès!")
-        print(f"  Temps d'exécution: {elapsed_time:.2f} secondes")
+        print(f"✓ {script_name} completed successfully!")
+        print(f"  Execution time: {elapsed_time:.2f} seconds")
         print("-"*80)
         
         return True
         
     except subprocess.CalledProcessError as e:
-        # Retourner au répertoire original en cas d'erreur
+        # Return to the original directory on error
         os.chdir(original_dir)
         
         elapsed_time = time.time() - start_time
         
         print("\n" + "-"*80)
-        print(f"❌ Erreur lors de l'exécution de {script_name}")
-        print(f"  Code d'erreur: {e.returncode}")
-        print(f"  Temps écoulé: {elapsed_time:.2f} secondes")
+        print(f"✗ Error while running {script_name}")
+        print(f"  Error code: {e.returncode}")
+        print(f"  Elapsed time: {elapsed_time:.2f} seconds")
         print("-"*80)
         
         return False
 
 def main():
     """
-    Fonction principale qui exécute tous les scripts dans l'ordre.
+    Main function that runs all the scripts in order.
     """
     print("\n" + "="*80)
-    print("PIPELINE COMPLET D'ANALYSE DES COÛTS D'ASSURANCE MÉDICALE")
+    print("COMPLETE ANALYSIS PIPELINE FOR MEDICAL INSURANCE COSTS")
     print("="*80)
-    print("\nCe script va exécuter toutes les étapes de l'analyse:")
+    print("\nThis script will run all the analysis steps:")
     print("  1. Exploratory Data Analysis (EDA)")
     print("  2. Data Preprocessing")
     print("  3. Feature Exploration")
     print("  4. Visualizations (Matplotlib & Seaborn)")
     print("  5. Regional Analysis (Bonus)")
-    print("\nCela peut prendre plusieurs minutes...")
+    print("\nThis may take several minutes...")
     print("="*80)
     
-    # Définir les scripts à exécuter
+    # Define the scripts to run
     scripts = [
         ("scripts/1_eda.py", "1. Exploratory Data Analysis (EDA)"),
         ("scripts/2_preprocessing.py", "2. Data Preprocessing"),
@@ -99,52 +99,52 @@ def main():
         ("scripts/5_regional_analysis.py", "5. Regional Analysis (Bonus)")
     ]
     
-    # Compteurs
+    # Counters
     total_scripts = len(scripts)
     successful = 0
     failed = 0
     
-    # Temps de départ global
+    # Global start time
     global_start_time = time.time()
     
-    # Exécuter chaque script
+    # Run each script
     for script_path, script_name in scripts:
         if run_script(script_path, script_name):
             successful += 1
         else:
             failed += 1
-            print(f"\n⚠ Erreur détectée. Arrêt du pipeline.")
+            print(f"\nError detected. Stopping the pipeline.")
             break
     
-    # Temps total
+    # Total time
     total_time = time.time() - global_start_time
     
-    # Résumé final
+    # Final summary
     print("\n" + "="*80)
-    print("RÉSUMÉ DE L'EXÉCUTION")
+    print("EXECUTION SUMMARY")
     print("="*80)
-    print(f"\nScripts exécutés: {successful + failed}/{total_scripts}")
-    print(f"  ✓ Réussis: {successful}")
-    print(f"  ❌ Échoués: {failed}")
-    print(f"\nTemps total d'exécution: {total_time:.2f} secondes ({total_time/60:.2f} minutes)")
+    print(f"\nScripts run: {successful + failed}/{total_scripts}")
+    print(f"  ✓ Succeeded: {successful}")
+    print(f"  ✗ Failed: {failed}")
+    print(f"\nTotal execution time: {total_time:.2f} seconds ({total_time/60:.2f} minutes)")
     
-    # Vérifier les fichiers générés
+    # Check the generated files
     print("\n" + "-"*80)
-    print("FICHIERS GÉNÉRÉS")
+    print("GENERATED FILES")
     print("-"*80)
     
-    # Dataset nettoyé
+    # Cleaned dataset
     if os.path.exists('data/insurance_clean.csv'):
         size = os.path.getsize('data/insurance_clean.csv') / 1024
-        print(f"✓ Dataset nettoyé: data/insurance_clean.csv ({size:.2f} KB)")
+        print(f"✓ Cleaned dataset: data/insurance_clean.csv ({size:.2f} KB)")
     else:
-        print("❌ Dataset nettoyé non trouvé")
+        print("✗ Cleaned dataset not found")
     
     if os.path.exists('data/insurance_clean_essential.csv'):
         size = os.path.getsize('data/insurance_clean_essential.csv') / 1024
-        print(f"✓ Dataset essentiel: data/insurance_clean_essential.csv ({size:.2f} KB)")
+        print(f"✓ Essential dataset: data/insurance_clean_essential.csv ({size:.2f} KB)")
     
-    # Visualisations
+    # Visualizations
     viz_dirs = ['visualizations/eda', 'visualizations/features', 'visualizations/regional']
     total_viz = 0
     
@@ -152,24 +152,24 @@ def main():
         if os.path.exists(viz_dir):
             files = [f for f in os.listdir(viz_dir) if f.endswith('.png')]
             total_viz += len(files)
-            print(f"✓ {viz_dir}: {len(files)} visualisations")
+            print(f"✓ {viz_dir}: {len(files)} visualizations")
     
-    print(f"\nTotal de visualisations créées: {total_viz}")
+    print(f"\nTotal visualizations created: {total_viz}")
     
-    # Message final
+    # Final message
     print("\n" + "="*80)
     if failed == 0:
-        print("🎉 PIPELINE TERMINÉ AVEC SUCCÈS!")
+        print("PIPELINE COMPLETED SUCCESSFULLY!")
     else:
-        print("⚠ PIPELINE TERMINÉ AVEC DES ERREURS")
+        print("PIPELINE COMPLETED WITH ERRORS")
     print("="*80)
     
     if failed == 0:
-        print("\nProchaines étapes:")
-        print("  1. Consultez les visualisations dans le dossier visualizations/")
-        print("  2. Examinez le dataset nettoyé: data/insurance_clean.csv")
-        print("  3. Créez votre présentation PowerPoint avec les insights")
-        print("  4. Préparez votre rapport final")
+        print("\nNext steps:")
+        print("  1. Review the visualizations in the visualizations/ folder")
+        print("  2. Examine the cleaned dataset: data/insurance_clean.csv")
+        print("  3. Create your PowerPoint presentation with the insights")
+        print("  4. Prepare your final report")
     
     print("\n" + "="*80)
     
