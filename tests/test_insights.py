@@ -112,7 +112,8 @@ def test_dashboard_runs_and_shows_computed_figures(monkeypatch):
     text = "\n".join(block.value for block in app.markdown)
     assert f"{ins['smoker_ratio']:.1f}x more</strong>" in text
     assert f"{ins['smoker_cost_share']:.0f}% of total charges" in text
-    assert f"{ins['count']:,} policyholders after cleaning" in text
+    captions = "\n".join(block.value for block in app.caption)
+    assert f"{ins['count']:,} policyholders after cleaning" in captions
 
 
 def test_tracked_report_matches_the_data(monkeypatch):
