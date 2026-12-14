@@ -26,7 +26,6 @@ from insights import compute_insights
 
 st.set_page_config(
     page_title="Medical Insurance Dashboard",
-    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -37,47 +36,31 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .main-header {
-        font-size: 3rem;
-        font-weight: bold;
-        color: #1f77b4;
-        text-align: center;
-        padding: 1rem 0;
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-    }
-    .sub-header {
-        font-size: 1.2rem;
-        color: #666;
-        text-align: center;
-        margin-bottom: 2rem;
-    }
-    .metric-card {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 1.5rem;
-        border-radius: 10px;
-        color: white;
-        text-align: center;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
     .insight-box {
-        background: #e3f2fd;
-        border-left: 4px solid #2196f3;
-        padding: 1rem;
-        border-radius: 5px;
+        background: #f5f5f5;
+        border-left: 3px solid #191919;
+        padding: 0.75rem 1.25rem;
+        border-radius: 4px;
         margin: 1rem 0;
     }
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 2rem;
-    }
-    .stTabs [data-baseweb="tab"] {
-        height: 50px;
-        padding: 0 2rem;
+    .insight-box h3 {
         font-size: 1.1rem;
+        margin: 0 0 0.25rem 0;
+        padding: 0;
     }
 </style>
 """, unsafe_allow_html=True)
+
+# Colours: one fixed colour per smoker status (colour-blind safe pair), one hue for magnitudes
+SMOKER_COLORS = {'no': '#257de0', 'yes': '#f47230'}
+SMOKER_ORDER = {
+    'smoker': ['no', 'yes'],
+    'age_category': ['18-25', '26-35', '36-45', '46-55', '56+'],
+    'bmi_category': ['Underweight', 'Normal', 'Overweight', 'Obese', 'Extremely Obese'],
+}
+BLUE = '#257de0'
+BLUE_SCALE = ['#cce3fd', '#6aabf1', '#257de0', '#0e3d7e']
+DIVERGING_SCALE = ['#ec4647', '#efefef', '#257de0']
 
 # ============================================================================
 # DATA LOADING
@@ -99,14 +82,15 @@ ins = compute_insights(df)
 # HEADER
 # ============================================================================
 
-st.markdown('<h1 class="main-header">📊 Medical Insurance Cost Analysis</h1>', unsafe_allow_html=True)
-st.markdown('<p class="sub-header">Hackathon Subject 2 - Medical Cost Personal Datasets | Interactive Streamlit dashboard</p>', unsafe_allow_html=True)
+st.title("Medical insurance cost analysis")
+st.caption(f"Public Medical Cost Personal Datasets file, {ins['count']:,} policyholders after cleaning. "
+           "Use the filters in the sidebar; the charts and key figures follow them.")
 
 # ============================================================================
 # SIDEBAR - FILTERS
 # ============================================================================
 
-st.sidebar.header("🔍 Filters")
+st.sidebar.header("Filters")
 
 # Smoker status filter
 smoker_filter = st.sidebar.multiselect(
@@ -159,17 +143,21 @@ df_filtered = df[
 st.sidebar.markdown("---")
 st.sidebar.markdown(f"**Rows shown:** {len(df_filtered):,} / {len(df):,} policyholders")
 
+if df_filtered.empty:
+    st.warning("No policyholder matches these filters. Widen the filters in the sidebar to see the charts.")
+    st.stop()
+
 # ============================================================================
 # MAIN KPIS
 # ============================================================================
 
-st.header("📈 Key Figures")
+st.header("Key Figures")
 
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
     st.metric(
-        label="👥 Policyholders",
+        label="Policyholders",
         value=f"{len(df_filtered):,}",
         delta=f"{len(df_filtered) - len(df):,}" if len(df_filtered) != len(df) else None
     )
@@ -177,7 +165,7 @@ with col1:
 with col2:
     avg_charges = df_filtered['charges'].mean()
     st.metric(
-        label="💰 Mean charge",
+        label="Mean charge",
         value=f"${avg_charges:,.0f}",
         delta=f"${avg_charges - df['charges'].mean():,.0f}" if len(df_filtered) != len(df) else None
     )
@@ -185,7 +173,7 @@ with col2:
 with col3:
     median_charges = df_filtered['charges'].median()
     st.metric(
-        label="📊 Median charge",
+        label="Median charge",
         value=f"${median_charges:,.0f}",
         delta=f"${median_charges - df['charges'].median():,.0f}" if len(df_filtered) != len(df) else None
     )
@@ -193,7 +181,7 @@ with col3:
 with col4:
     smoker_pct = (df_filtered['smoker'] == 'yes').sum() / len(df_filtered) * 100 if len(df_filtered) > 0 else 0
     st.metric(
-        label="🚬 Smoker rate",
+        label="Smoker rate",
         value=f"{smoker_pct:.1f}%",
         delta=f"{smoker_pct - ((df['smoker'] == 'yes').sum() / len(df) * 100):.1f}%" if len(df_filtered) != len(df) else None
     )
@@ -204,7 +192,7 @@ st.markdown("---")
 # MAIN TABS
 # ============================================================================
 
-tab1, tab2, tab3, tab4 = st.tabs(["📊 Overview", "🔍 Detailed Analysis", "🗺️ Regional Analysis", "💡 Insights"])
+tab1, tab2, tab3, tab4 = st.tabs(["Overview", "Detailed Analysis", "Regional Analysis", "Insights"])
 
 # ============================================================================
 # TAB 1: OVERVIEW
@@ -223,13 +211,13 @@ with tab1:
             nbins=50,
             title='Distribution of charges',
             labels={'charges': 'Charges ($)', 'count': 'Frequency'},
-            color_discrete_sequence=['#1f77b4']
+            color_discrete_sequence=[BLUE]
         )
-        fig_hist.add_vline(x=avg_charges, line_dash="dash", line_color="red", 
-                          annotation_text=f"Mean: ${avg_charges:,.0f}")
-        fig_hist.add_vline(x=median_charges, line_dash="dash", line_color="green",
-                          annotation_text=f"Median: ${median_charges:,.0f}")
-        fig_hist.update_layout(height=400)
+        fig_hist.add_vline(x=avg_charges, line_dash="dash", line_color="#191919", line_width=1.5,
+                          annotation_text=f"Mean: ${avg_charges:,.0f}", annotation_position="top right")
+        fig_hist.add_vline(x=median_charges, line_dash="dot", line_color="#191919", line_width=1.5,
+                          annotation_text=f"Median: ${median_charges:,.0f}", annotation_position="top left")
+        fig_hist.update_layout(height=400, yaxis_title='Policyholders', margin=dict(t=70))
         st.plotly_chart(fig_hist, use_container_width=True)
     
     with col2:
@@ -241,7 +229,8 @@ with tab1:
             color='smoker',
             title='Charges by smoker status',
             labels={'smoker': 'Smoker', 'charges': 'Charges ($)'},
-            color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
+            color_discrete_map=SMOKER_COLORS,
+            category_orders=SMOKER_ORDER
         )
         fig_box.update_layout(height=400, showlegend=False)
         st.plotly_chart(fig_box, use_container_width=True)
@@ -249,7 +238,7 @@ with tab1:
     # Insights
     st.markdown(f"""
     <div class="insight-box">
-        <h3>💡 Key Insights</h3>
+        <h3>Key Insights</h3>
         <ul>
             <li>Smokers are charged <strong>{ins['smoker_ratio']:.1f}x more</strong> than non-smokers on average</li>
             <li>The distribution is <strong>right-skewed</strong>, with a long tail of high charges</li>
@@ -260,7 +249,7 @@ with tab1:
     """, unsafe_allow_html=True)
     
     # Descriptive statistics
-    st.subheader("📊 Descriptive Statistics")
+    st.subheader("Descriptive Statistics")
     
     col1, col2, col3 = st.columns(3)
     
@@ -271,13 +260,17 @@ with tab1:
     with col2:
         st.markdown("**Breakdown by sex**")
         sex_counts = df_filtered['sex'].value_counts()
-        fig_sex = px.pie(values=sex_counts.values, names=sex_counts.index, title='Breakdown by sex')
+        fig_sex = px.bar(x=sex_counts.values, y=sex_counts.index, orientation='h', text=sex_counts.values,
+                         labels={'x': 'Policyholders', 'y': ''}, color_discrete_sequence=[BLUE])
+        fig_sex.update_layout(height=260, margin=dict(t=10))
         st.plotly_chart(fig_sex, use_container_width=True)
     
     with col3:
         st.markdown("**Breakdown by region**")
         region_counts = df_filtered['region'].value_counts()
-        fig_region_pie = px.pie(values=region_counts.values, names=region_counts.index, title='Breakdown by region')
+        fig_region_pie = px.bar(x=region_counts.values, y=region_counts.index, orientation='h', text=region_counts.values,
+                                labels={'x': 'Policyholders', 'y': ''}, color_discrete_sequence=[BLUE])
+        fig_region_pie.update_layout(height=260, margin=dict(t=10))
         st.plotly_chart(fig_region_pie, use_container_width=True)
 
 # ============================================================================
@@ -300,7 +293,8 @@ with tab2:
             hover_data=['sex', 'region', 'children'],
             title='Age vs charges (marker size = BMI)',
             labels={'age': 'Age', 'charges': 'Charges ($)', 'smoker': 'Smoker'},
-            color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
+            color_discrete_map=SMOKER_COLORS,
+            category_orders=SMOKER_ORDER
         )
         fig_age.update_layout(height=500)
         st.plotly_chart(fig_age, use_container_width=True)
@@ -315,7 +309,8 @@ with tab2:
             hover_data=['sex', 'region', 'children'],
             title='BMI vs charges (marker size = age)',
             labels={'bmi': 'BMI', 'charges': 'Charges ($)', 'smoker': 'Smoker'},
-            color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
+            color_discrete_map=SMOKER_COLORS,
+            category_orders=SMOKER_ORDER
         )
         fig_bmi.update_layout(height=500)
         st.plotly_chart(fig_bmi, use_container_width=True)
@@ -330,8 +325,9 @@ with tab2:
         corr_matrix,
         text_auto='.3f',
         aspect='auto',
-        color_continuous_scale='RdBu',
-        color_continuous_midpoint=0,
+        color_continuous_scale=DIVERGING_SCALE,
+        zmin=-1,
+        zmax=1,
         title='Correlations between numeric variables'
     )
     fig_corr.update_layout(height=400)
@@ -343,29 +339,29 @@ with tab2:
     col1, col2 = st.columns(2)
     
     with col1:
-        fig_violin_age = px.violin(
+        fig_violin_age = px.box(
             df_filtered,
             x='age_category',
             y='charges',
             color='smoker',
-            box=True,
             title='Distribution by age category',
             labels={'age_category': 'Age category', 'charges': 'Charges ($)', 'smoker': 'Smoker'},
-            color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
+            color_discrete_map=SMOKER_COLORS,
+            category_orders=SMOKER_ORDER
         )
         fig_violin_age.update_layout(height=400)
         st.plotly_chart(fig_violin_age, use_container_width=True)
     
     with col2:
-        fig_violin_bmi = px.violin(
+        fig_violin_bmi = px.box(
             df_filtered,
             x='bmi_category',
             y='charges',
             color='smoker',
-            box=True,
             title='Distribution by BMI category',
             labels={'bmi_category': 'BMI category', 'charges': 'Charges ($)', 'smoker': 'Smoker'},
-            color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
+            color_discrete_map=SMOKER_COLORS,
+            category_orders=SMOKER_ORDER
         )
         fig_violin_bmi.update_layout(height=400)
         st.plotly_chart(fig_violin_bmi, use_container_width=True)
@@ -390,8 +386,7 @@ with tab3:
             y='mean_charges',
             title='Mean charges by region',
             labels={'region': 'Region', 'mean_charges': 'Mean charge ($)'},
-            color='mean_charges',
-            color_continuous_scale='Blues'
+            color_discrete_sequence=[BLUE]
         )
         fig_region_bar.update_layout(height=400)
         st.plotly_chart(fig_region_bar, use_container_width=True)
@@ -407,9 +402,9 @@ with tab3:
         
         fig_heatmap = px.imshow(
             pivot_region_smoker,
-            text_auto='$.0f',
+            text_auto='$,.0f',
             aspect='auto',
-            color_continuous_scale='YlOrRd',
+            color_continuous_scale=BLUE_SCALE,
             title='Mean charges: region x smoker status',
             labels={'x': 'Smoker', 'y': 'Region', 'color': 'Charges ($)'}
         )
@@ -417,7 +412,7 @@ with tab3:
         st.plotly_chart(fig_heatmap, use_container_width=True)
     
     # Summary table
-    st.subheader("📊 Summary Table by Region")
+    st.subheader("Summary Table by Region")
     
     region_summary = df_filtered.groupby('region').agg({
         'charges': ['mean', 'median', 'min', 'max'],
@@ -442,13 +437,13 @@ with tab3:
 # ============================================================================
 
 with tab4:
-    st.header("💡 Key Insights and Recommendations")
+    st.header("Key Insights and Recommendations")
     
     st.caption(f"Figures computed on all {ins['count']:,} policyholders, regardless of filters. "
                "These are associations observed in the data: they do not establish cause and effect.")
 
     # Factors studied
-    st.subheader("🎯 Factors Studied")
+    st.subheader("Factors Studied")
     
     col1, col2 = st.columns([1, 2])
     
@@ -456,12 +451,12 @@ with tab4:
         corr = ins['correlations']
         factors_data = {
             'Factor': ['Smoker status', 'Age', 'BMI', 'Number of children'],
-            'Correlation with charges': [
+            'Correlation': [
                 f"{corr['smoker']:.3f}", f"{corr['age']:.3f}", f"{corr['bmi']:.3f}", f"{corr['children']:.3f}"
             ]
         }
-        st.dataframe(pd.DataFrame(factors_data), use_container_width=True)
-        st.caption("Region is a categorical variable: see the gap between regions alongside.")
+        st.dataframe(pd.DataFrame(factors_data), use_container_width=True, hide_index=True)
+        st.caption("Correlation with charges. Region is a categorical variable: see the gap between regions alongside.")
     
     with col2:
         st.markdown(f"""
@@ -485,7 +480,7 @@ with tab4:
         """)
     
     # Recommendations
-    st.subheader("🚀 Suggested Actions")
+    st.subheader("Suggested Actions")
     
     recommendations = pd.DataFrame({
         'Suggestion': [
@@ -498,10 +493,10 @@ with tab4:
         'Priority': ['High', 'High', 'Medium', 'Medium', 'High']
     })
     
-    st.dataframe(recommendations, use_container_width=True)
+    st.dataframe(recommendations, use_container_width=True, hide_index=True)
     
     # Risk profiles
-    st.subheader("🎯 Risk Profiles")
+    st.subheader("Risk Profiles")
     
     def profile_charges(key):
         p = ins['profiles'][key]
@@ -512,7 +507,7 @@ with tab4:
     
     with col1:
         st.markdown(f"""
-        **🔴 High risk**
+        **High risk**
         - Smoker: yes
         - Age: over 45
         - BMI: over 30
@@ -522,7 +517,7 @@ with tab4:
     
     with col2:
         st.markdown(f"""
-        **🟡 Moderate risk**
+        **Moderate risk**
         - Smoker: no
         - Age: 35 to 50 (inclusive)
         - BMI: 25 to 35 (inclusive)
@@ -532,7 +527,7 @@ with tab4:
     
     with col3:
         st.markdown(f"""
-        **🟢 Low risk**
+        **Low risk**
         - Smoker: no
         - Age: under 35
         - BMI: 18.5 ≤ BMI < 25
@@ -545,10 +540,5 @@ with tab4:
 # ============================================================================
 
 st.markdown("---")
-st.markdown(f"""
-<div style="text-align: center; color: #666; padding: 2rem 0;">
-    <p><strong>Interactive Streamlit dashboard</strong> | Hackathon Subject 2: Analyzing Medical Insurance Costs</p>
-    <p>Data: Medical Cost Personal Datasets ({ins['count']:,} policyholders after cleaning) | © 2025</p>
-</div>
-""", unsafe_allow_html=True)
-
+st.caption(f"Data: Medical Cost Personal Datasets ({ins['count']:,} policyholders after cleaning). "
+           "Built for a two-day hackathon in October 2025, maintained since.")
