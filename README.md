@@ -23,6 +23,7 @@ Requires Python 3.11+ and `make`.
 
 ```bash
 make run         # creates .venv, installs dependencies, runs the 5 analysis steps (about 40 s the first time, install included)
+make test        # runs the tests of the cleaning step (pytest)
 make dashboard   # opens the interactive dashboard on http://localhost:8501
 ```
 
@@ -56,7 +57,8 @@ children, smoker, region, charges). It contains no names or identifiers.
 ## Limits
 
 - Descriptive analysis only: no predictive model is trained or evaluated.
-- No automated tests yet.
+- Tests cover the cleaning step only (duplicate removal, age and BMI categories, missing values);
+  the charts, the regional analysis and the dashboard are not tested.
 - Script output, chart labels and the insights report are in French, as delivered at the hackathon.
   The original French README is kept as [`README.fr.md`](README.fr.md).
 
