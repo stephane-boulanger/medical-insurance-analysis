@@ -7,11 +7,12 @@ PY := .venv/bin/python
 	$(PY) -m pip install -q -r requirements.txt
 	@touch .venv
 
-# Full analysis: EDA, cleaning, feature exploration, charts, regional analysis
+# Full analysis: EDA, cleaning, feature exploration, charts, regional analysis, then the written report
 run: .venv
 	MPLBACKEND=Agg $(PY) run_all.py
+	$(PY) report.py
 
-# Tests of the cleaning step (run on temporary copies, tracked data untouched)
+# Tests of the cleaning step, the dashboard figures and the report (tracked data untouched)
 test: .venv
 	$(PY) -m pytest -q
 

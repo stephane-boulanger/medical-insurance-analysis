@@ -1,14 +1,14 @@
 """
-DASHBOARD STREAMLIT - ANALYSE DES COÛTS D'ASSURANCE MÉDICALE
-==============================================================
+STREAMLIT DASHBOARD - MEDICAL INSURANCE COST ANALYSIS
+======================================================
 
-Application web interactive créée avec Streamlit.
+Interactive web application built with Streamlit.
 
-Pour lancer l'application:
+To launch the application:
     streamlit run dashboard_app.py
 
-Auteur: Data Analysis Team
-Date: Octobre 2025
+Author: Data Analysis Team
+Date: October 2025
 """
 
 import streamlit as st
@@ -21,18 +21,18 @@ import numpy as np
 from insights import compute_insights
 
 # ============================================================================
-# CONFIGURATION DE LA PAGE
+# PAGE CONFIGURATION
 # ============================================================================
 
 st.set_page_config(
-    page_title="Dashboard Assurance Médicale",
+    page_title="Medical Insurance Dashboard",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 # ============================================================================
-# STYLES CSS PERSONNALISÉS
+# CUSTOM CSS STYLES
 # ============================================================================
 
 st.markdown("""
@@ -80,72 +80,72 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ============================================================================
-# CHARGEMENT DES DONNÉES
+# DATA LOADING
 # ============================================================================
 
 @st.cache_data
 def load_data():
-    """Charge et met en cache les données"""
+    """Load and cache the data"""
     df = pd.read_csv('data/insurance_clean.csv')
     return df
 
-# Charger les données
+# Load the data
 df = load_data()
 
-# Chiffres cités dans les textes: calculés sur l'ensemble des données, hors filtres
+# Figures quoted in the text: computed on the full dataset, regardless of filters
 ins = compute_insights(df)
 
 # ============================================================================
 # HEADER
 # ============================================================================
 
-st.markdown('<h1 class="main-header">📊 Dashboard Analyse des Coûts d\'Assurance Médicale</h1>', unsafe_allow_html=True)
-st.markdown('<p class="sub-header">Hackathon Subject 2 - Medical Cost Personal Datasets | Dashboard Interactif Streamlit</p>', unsafe_allow_html=True)
+st.markdown('<h1 class="main-header">📊 Medical Insurance Cost Analysis</h1>', unsafe_allow_html=True)
+st.markdown('<p class="sub-header">Hackathon Subject 2 - Medical Cost Personal Datasets | Interactive Streamlit dashboard</p>', unsafe_allow_html=True)
 
 # ============================================================================
-# SIDEBAR - FILTRES
+# SIDEBAR - FILTERS
 # ============================================================================
 
-st.sidebar.header("🔍 Filtres")
+st.sidebar.header("🔍 Filters")
 
-# Filtre Statut Fumeur
+# Smoker status filter
 smoker_filter = st.sidebar.multiselect(
-    "Statut Fumeur",
+    "Smoker status",
     options=df['smoker'].unique(),
     default=df['smoker'].unique()
 )
 
-# Filtre Région
+# Region filter
 region_filter = st.sidebar.multiselect(
-    "Région",
+    "Region",
     options=df['region'].unique(),
     default=df['region'].unique()
 )
 
-# Filtre Sexe
+# Sex filter
 sex_filter = st.sidebar.multiselect(
-    "Sexe",
+    "Sex",
     options=df['sex'].unique(),
     default=df['sex'].unique()
 )
 
-# Filtre Âge
+# Age filter
 age_range = st.sidebar.slider(
-    "Tranche d'Âge",
+    "Age range",
     min_value=int(df['age'].min()),
     max_value=int(df['age'].max()),
     value=(int(df['age'].min()), int(df['age'].max()))
 )
 
-# Filtre BMI
+# BMI filter
 bmi_range = st.sidebar.slider(
-    "Tranche de BMI",
+    "BMI range",
     min_value=float(df['bmi'].min()),
     max_value=float(df['bmi'].max()),
     value=(float(df['bmi'].min()), float(df['bmi'].max()))
 )
 
-# Appliquer les filtres
+# Apply the filters
 df_filtered = df[
     (df['smoker'].isin(smoker_filter)) &
     (df['region'].isin(region_filter)) &
@@ -157,19 +157,19 @@ df_filtered = df[
 ]
 
 st.sidebar.markdown("---")
-st.sidebar.markdown(f"**Données affichées:** {len(df_filtered):,} / {len(df):,} observations")
+st.sidebar.markdown(f"**Rows shown:** {len(df_filtered):,} / {len(df):,} policyholders")
 
 # ============================================================================
-# KPIS PRINCIPAUX
+# MAIN KPIS
 # ============================================================================
 
-st.header("📈 Indicateurs Clés de Performance")
+st.header("📈 Key Figures")
 
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
     st.metric(
-        label="👥 Total Assurés",
+        label="👥 Policyholders",
         value=f"{len(df_filtered):,}",
         delta=f"{len(df_filtered) - len(df):,}" if len(df_filtered) != len(df) else None
     )
@@ -177,7 +177,7 @@ with col1:
 with col2:
     avg_charges = df_filtered['charges'].mean()
     st.metric(
-        label="💰 Charge Moyenne",
+        label="💰 Mean charge",
         value=f"${avg_charges:,.0f}",
         delta=f"${avg_charges - df['charges'].mean():,.0f}" if len(df_filtered) != len(df) else None
     )
@@ -185,7 +185,7 @@ with col2:
 with col3:
     median_charges = df_filtered['charges'].median()
     st.metric(
-        label="📊 Charge Médiane",
+        label="📊 Median charge",
         value=f"${median_charges:,.0f}",
         delta=f"${median_charges - df['charges'].median():,.0f}" if len(df_filtered) != len(df) else None
     )
@@ -193,7 +193,7 @@ with col3:
 with col4:
     smoker_pct = (df_filtered['smoker'] == 'yes').sum() / len(df_filtered) * 100 if len(df_filtered) > 0 else 0
     st.metric(
-        label="🚬 Taux Fumeurs",
+        label="🚬 Smoker rate",
         value=f"{smoker_pct:.1f}%",
         delta=f"{smoker_pct - ((df['smoker'] == 'yes').sum() / len(df) * 100):.1f}%" if len(df_filtered) != len(df) else None
     )
@@ -201,46 +201,46 @@ with col4:
 st.markdown("---")
 
 # ============================================================================
-# ONGLETS PRINCIPAUX
+# MAIN TABS
 # ============================================================================
 
-tab1, tab2, tab3, tab4 = st.tabs(["📊 Vue d'Ensemble", "🔍 Analyse Détaillée", "🗺️ Analyse Régionale", "💡 Insights"])
+tab1, tab2, tab3, tab4 = st.tabs(["📊 Overview", "🔍 Detailed Analysis", "🗺️ Regional Analysis", "💡 Insights"])
 
 # ============================================================================
-# ONGLET 1: VUE D'ENSEMBLE
+# TAB 1: OVERVIEW
 # ============================================================================
 
 with tab1:
-    st.header("Distribution des Charges Médicales")
+    st.header("Distribution of Medical Charges")
     
     col1, col2 = st.columns(2)
     
     with col1:
-        # Histogramme
+        # Histogram
         fig_hist = px.histogram(
             df_filtered, 
             x='charges', 
             nbins=50,
-            title='Distribution des Charges',
-            labels={'charges': 'Charges ($)', 'count': 'Fréquence'},
+            title='Distribution of charges',
+            labels={'charges': 'Charges ($)', 'count': 'Frequency'},
             color_discrete_sequence=['#1f77b4']
         )
         fig_hist.add_vline(x=avg_charges, line_dash="dash", line_color="red", 
-                          annotation_text=f"Moyenne: ${avg_charges:,.0f}")
+                          annotation_text=f"Mean: ${avg_charges:,.0f}")
         fig_hist.add_vline(x=median_charges, line_dash="dash", line_color="green",
-                          annotation_text=f"Médiane: ${median_charges:,.0f}")
+                          annotation_text=f"Median: ${median_charges:,.0f}")
         fig_hist.update_layout(height=400)
         st.plotly_chart(fig_hist, use_container_width=True)
     
     with col2:
-        # Box plot par statut fumeur
+        # Box plot by smoker status
         fig_box = px.box(
             df_filtered,
             x='smoker',
             y='charges',
             color='smoker',
-            title='Impact du Statut Fumeur',
-            labels={'smoker': 'Statut Fumeur', 'charges': 'Charges ($)'},
+            title='Charges by smoker status',
+            labels={'smoker': 'Smoker', 'charges': 'Charges ($)'},
             color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
         )
         fig_box.update_layout(height=400, showlegend=False)
@@ -249,43 +249,43 @@ with tab1:
     # Insights
     st.markdown(f"""
     <div class="insight-box">
-        <h3>💡 Insights Clés</h3>
+        <h3>💡 Key Insights</h3>
         <ul>
-            <li>Les fumeurs coûtent <strong>{ins['smoker_ratio']:.1f}x plus cher</strong> que les non-fumeurs</li>
-            <li>La distribution est <strong>asymétrique</strong> avec une longue queue à droite</li>
-            <li>Les 20% d'assurés les plus coûteux génèrent {ins['top20_cost_share']:.0f}% des coûts totaux</li>
+            <li>Smokers are charged <strong>{ins['smoker_ratio']:.1f}x more</strong> than non-smokers on average</li>
+            <li>The distribution is <strong>right-skewed</strong>, with a long tail of high charges</li>
+            <li>The 20% most expensive policyholders account for {ins['top20_cost_share']:.0f}% of total charges</li>
         </ul>
-        <p><em>Calculé sur l'ensemble des {ins['count']:,} assurés, hors filtres.</em></p>
+        <p><em>Computed on all {ins['count']:,} policyholders, regardless of filters.</em></p>
     </div>
     """, unsafe_allow_html=True)
     
-    # Statistiques descriptives
-    st.subheader("📊 Statistiques Descriptives")
+    # Descriptive statistics
+    st.subheader("📊 Descriptive Statistics")
     
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.markdown("**Variables Numériques**")
+        st.markdown("**Numeric variables**")
         st.dataframe(df_filtered[['age', 'bmi', 'children', 'charges']].describe().round(2))
     
     with col2:
-        st.markdown("**Répartition par Sexe**")
+        st.markdown("**Breakdown by sex**")
         sex_counts = df_filtered['sex'].value_counts()
-        fig_sex = px.pie(values=sex_counts.values, names=sex_counts.index, title='Répartition par Sexe')
+        fig_sex = px.pie(values=sex_counts.values, names=sex_counts.index, title='Breakdown by sex')
         st.plotly_chart(fig_sex, use_container_width=True)
     
     with col3:
-        st.markdown("**Répartition par Région**")
+        st.markdown("**Breakdown by region**")
         region_counts = df_filtered['region'].value_counts()
-        fig_region_pie = px.pie(values=region_counts.values, names=region_counts.index, title='Répartition par Région')
+        fig_region_pie = px.pie(values=region_counts.values, names=region_counts.index, title='Breakdown by region')
         st.plotly_chart(fig_region_pie, use_container_width=True)
 
 # ============================================================================
-# ONGLET 2: ANALYSE DÉTAILLÉE
+# TAB 2: DETAILED ANALYSIS
 # ============================================================================
 
 with tab2:
-    st.header("Relations entre Variables")
+    st.header("Relationships Between Variables")
     
     # Scatter plots
     col1, col2 = st.columns(2)
@@ -298,8 +298,8 @@ with tab2:
             color='smoker',
             size='bmi',
             hover_data=['sex', 'region', 'children'],
-            title='Relation Âge - Charges (taille = BMI)',
-            labels={'age': 'Âge', 'charges': 'Charges ($)', 'smoker': 'Fumeur'},
+            title='Age vs charges (marker size = BMI)',
+            labels={'age': 'Age', 'charges': 'Charges ($)', 'smoker': 'Smoker'},
             color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
         )
         fig_age.update_layout(height=500)
@@ -313,15 +313,15 @@ with tab2:
             color='smoker',
             size='age',
             hover_data=['sex', 'region', 'children'],
-            title='Relation BMI - Charges (taille = Âge)',
-            labels={'bmi': 'BMI', 'charges': 'Charges ($)', 'smoker': 'Fumeur'},
+            title='BMI vs charges (marker size = age)',
+            labels={'bmi': 'BMI', 'charges': 'Charges ($)', 'smoker': 'Smoker'},
             color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
         )
         fig_bmi.update_layout(height=500)
         st.plotly_chart(fig_bmi, use_container_width=True)
     
-    # Matrice de corrélation
-    st.subheader("Matrice de Corrélation")
+    # Correlation matrix
+    st.subheader("Correlation Matrix")
     
     numeric_cols = ['age', 'bmi', 'children', 'charges']
     corr_matrix = df_filtered[numeric_cols].corr()
@@ -332,13 +332,13 @@ with tab2:
         aspect='auto',
         color_continuous_scale='RdBu',
         color_continuous_midpoint=0,
-        title='Corrélations entre Variables Numériques'
+        title='Correlations between numeric variables'
     )
     fig_corr.update_layout(height=400)
     st.plotly_chart(fig_corr, use_container_width=True)
     
     # Violin plots
-    st.subheader("Distributions par Catégories")
+    st.subheader("Distributions by Category")
     
     col1, col2 = st.columns(2)
     
@@ -349,8 +349,8 @@ with tab2:
             y='charges',
             color='smoker',
             box=True,
-            title='Distribution par Catégorie d\'Âge',
-            labels={'age_category': 'Catégorie d\'Âge', 'charges': 'Charges ($)'},
+            title='Distribution by age category',
+            labels={'age_category': 'Age category', 'charges': 'Charges ($)', 'smoker': 'Smoker'},
             color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
         )
         fig_violin_age.update_layout(height=400)
@@ -363,21 +363,21 @@ with tab2:
             y='charges',
             color='smoker',
             box=True,
-            title='Distribution par Catégorie de BMI',
-            labels={'bmi_category': 'Catégorie de BMI', 'charges': 'Charges ($)'},
+            title='Distribution by BMI category',
+            labels={'bmi_category': 'BMI category', 'charges': 'Charges ($)', 'smoker': 'Smoker'},
             color_discrete_map={'yes': '#d62728', 'no': '#2ca02c'}
         )
         fig_violin_bmi.update_layout(height=400)
         st.plotly_chart(fig_violin_bmi, use_container_width=True)
 
 # ============================================================================
-# ONGLET 3: ANALYSE RÉGIONALE
+# TAB 3: REGIONAL ANALYSIS
 # ============================================================================
 
 with tab3:
-    st.header("Analyse par Région")
+    st.header("Analysis by Region")
     
-    # Charges moyennes par région
+    # Mean charges by region
     region_stats = df_filtered.groupby('region')['charges'].agg(['mean', 'median', 'count']).reset_index()
     region_stats.columns = ['region', 'mean_charges', 'median_charges', 'count']
     
@@ -388,8 +388,8 @@ with tab3:
             region_stats,
             x='region',
             y='mean_charges',
-            title='Charges Moyennes par Région',
-            labels={'region': 'Région', 'mean_charges': 'Charge Moyenne ($)'},
+            title='Mean charges by region',
+            labels={'region': 'Region', 'mean_charges': 'Mean charge ($)'},
             color='mean_charges',
             color_continuous_scale='Blues'
         )
@@ -397,7 +397,7 @@ with tab3:
         st.plotly_chart(fig_region_bar, use_container_width=True)
     
     with col2:
-        # Heatmap Région × Fumeur
+        # Heatmap region x smoker
         pivot_region_smoker = df_filtered.pivot_table(
             values='charges',
             index='region',
@@ -410,14 +410,14 @@ with tab3:
             text_auto='$.0f',
             aspect='auto',
             color_continuous_scale='YlOrRd',
-            title='Charges Moyennes: Région × Statut Fumeur',
-            labels={'x': 'Statut Fumeur', 'y': 'Région', 'color': 'Charges ($)'}
+            title='Mean charges: region x smoker status',
+            labels={'x': 'Smoker', 'y': 'Region', 'color': 'Charges ($)'}
         )
         fig_heatmap.update_layout(height=400)
         st.plotly_chart(fig_heatmap, use_container_width=True)
     
-    # Tableau récapitulatif
-    st.subheader("📊 Tableau Récapitulatif par Région")
+    # Summary table
+    st.subheader("📊 Summary Table by Region")
     
     region_summary = df_filtered.groupby('region').agg({
         'charges': ['mean', 'median', 'min', 'max'],
@@ -426,118 +426,118 @@ with tab3:
         'smoker': lambda x: (x == 'yes').sum() / len(x) * 100
     }).round(2)
     
-    region_summary.columns = ['Charge Moyenne', 'Charge Médiane', 'Charge Min', 'Charge Max', 'Âge Moyen', 'BMI Moyen', '% Fumeurs']
+    region_summary.columns = ['Mean charge', 'Median charge', 'Min charge', 'Max charge', 'Mean age', 'Mean BMI', '% smokers']
     st.dataframe(region_summary.style.format({
-        'Charge Moyenne': '${:,.0f}',
-        'Charge Médiane': '${:,.0f}',
-        'Charge Min': '${:,.0f}',
-        'Charge Max': '${:,.0f}',
-        'Âge Moyen': '{:.1f}',
-        'BMI Moyen': '{:.1f}',
-        '% Fumeurs': '{:.1f}%'
+        'Mean charge': '${:,.0f}',
+        'Median charge': '${:,.0f}',
+        'Min charge': '${:,.0f}',
+        'Max charge': '${:,.0f}',
+        'Mean age': '{:.1f}',
+        'Mean BMI': '{:.1f}',
+        '% smokers': '{:.1f}%'
     }))
 
 # ============================================================================
-# ONGLET 4: INSIGHTS ET RECOMMANDATIONS
+# TAB 4: INSIGHTS AND RECOMMENDATIONS
 # ============================================================================
 
 with tab4:
-    st.header("💡 Insights Clés et Recommandations")
+    st.header("💡 Key Insights and Recommendations")
     
-    st.caption(f"Chiffres calculés sur l'ensemble des {ins['count']:,} assurés, hors filtres. "
-               "Associations observées dans les données: elles ne démontrent pas un lien de cause à effet.")
+    st.caption(f"Figures computed on all {ins['count']:,} policyholders, regardless of filters. "
+               "These are associations observed in the data: they do not establish cause and effect.")
 
-    # Facteurs étudiés
-    st.subheader("🎯 Facteurs Étudiés")
+    # Factors studied
+    st.subheader("🎯 Factors Studied")
     
     col1, col2 = st.columns([1, 2])
     
     with col1:
         corr = ins['correlations']
         factors_data = {
-            'Facteur': ['Statut Fumeur', 'Âge', 'BMI', 'Nombre d\'Enfants'],
-            'Corrélation avec les charges': [
+            'Factor': ['Smoker status', 'Age', 'BMI', 'Number of children'],
+            'Correlation with charges': [
                 f"{corr['smoker']:.3f}", f"{corr['age']:.3f}", f"{corr['bmi']:.3f}", f"{corr['children']:.3f}"
             ]
         }
         st.dataframe(pd.DataFrame(factors_data), use_container_width=True)
-        st.caption("La région est une variable catégorielle: voir l'écart entre régions ci-contre.")
+        st.caption("Region is a categorical variable: see the gap between regions alongside.")
     
     with col2:
         st.markdown(f"""
-        **Statut Fumeur** (Écart observé: +\\${ins['smoker_gap']:,.0f} / +{ins['smoker_gap_pct']:.0f}%)
-        - Les fumeurs coûtent {ins['smoker_ratio']:.1f}x plus cher
-        - Représentent {ins['smoker_population_share']:.1f}% de la population mais {ins['smoker_cost_share']:.0f}% des coûts
+        **Smoker status** (observed gap: +\\${ins['smoker_gap']:,.0f} / +{ins['smoker_gap_pct']:.0f}%)
+        - Smokers are charged {ins['smoker_ratio']:.1f}x more on average
+        - They are {ins['smoker_population_share']:.1f}% of policyholders and {ins['smoker_cost_share']:.0f}% of total charges
         
-        **Âge** (Progression: +{ins['age_progression_pct']:.0f}%)
-        - Charge moyenne des {ins['oldest_age_category']} ans comparée à celle des {ins['youngest_age_category']} ans
+        **Age** (increase: +{ins['age_progression_pct']:.0f}%)
+        - Mean charge of the {ins['oldest_age_category']} age group compared with the {ins['youngest_age_category']} group
         
-        **BMI** (Obésité: +{ins['obesity_gap_pct']:.0f}%)
-        - Charge moyenne avec un IMC de 30 ou plus, comparée au reste des assurés
-        - Chez les fumeurs: \\${ins['smoker_obese_mean']:,.0f} avec obésité, \\${ins['smoker_not_obese_mean']:,.0f} sans
+        **BMI** (obesity: +{ins['obesity_gap_pct']:.0f}%)
+        - Mean charge with a BMI of 30 or more, compared with the other policyholders
+        - Among smokers: \\${ins['smoker_obese_mean']:,.0f} with obesity, \\${ins['smoker_not_obese_mean']:,.0f} without
         
-        **Région** (Écart: \\${ins['region_gap']:,.0f})
-        - {ins['most_expensive_region'].capitalize()}: charge moyenne la plus élevée
-        - {ins['least_expensive_region'].capitalize()}: charge moyenne la plus basse
+        **Region** (gap: \\${ins['region_gap']:,.0f})
+        - {ins['most_expensive_region'].capitalize()}: highest mean charge
+        - {ins['least_expensive_region'].capitalize()}: lowest mean charge
         
-        **Nombre d'Enfants**
-        - Corrélation très faible ({corr['children']:.3f})
+        **Number of children**
+        - Very weak correlation ({corr['children']:.3f})
         """)
     
-    # Recommandations
-    st.subheader("🚀 Recommandations Stratégiques")
+    # Recommendations
+    st.subheader("🚀 Suggested Actions")
     
     recommendations = pd.DataFrame({
-        'Recommandation': [
-            'Tarification différenciée fumeurs',
-            'Programmes anti-tabac',
-            'Gestion du poids',
-            'Ajustements régionaux',
-            'Offres bas risque'
+        'Suggestion': [
+            'Smoker-specific pricing',
+            'Smoking cessation programmes',
+            'Weight management support',
+            'Regional adjustments',
+            'Offers for low-risk profiles'
         ],
-        'Priorité': ['Haute', 'Haute', 'Moyenne', 'Moyenne', 'Haute']
+        'Priority': ['High', 'High', 'Medium', 'Medium', 'High']
     })
     
     st.dataframe(recommendations, use_container_width=True)
     
-    # Profils à risque
-    st.subheader("🎯 Profils à Risque Identifiés")
+    # Risk profiles
+    st.subheader("🎯 Risk Profiles")
     
     def profile_charges(key):
         p = ins['profiles'][key]
-        return (f"- Charges observées: \\${p['min']:,.0f} à \\${p['max']:,.0f} "
-                f"(médiane \\${p['median']:,.0f}, {p['count']} assurés)")
+        return (f"- Observed charges: \\${p['min']:,.0f} to \\${p['max']:,.0f} "
+                f"(median \\${p['median']:,.0f}, {p['count']} policyholders)")
 
     col1, col2, col3 = st.columns(3)
     
     with col1:
         st.markdown(f"""
-        **🔴 Haut Risque**
-        - Fumeur: OUI
-        - Âge: > 45 ans
-        - IMC: > 30
+        **🔴 High risk**
+        - Smoker: yes
+        - Age: over 45
+        - BMI: over 30
         {profile_charges('high')}
-        - Action: Primes majorées
+        - Suggested action: higher premiums
         """)
     
     with col2:
         st.markdown(f"""
-        **🟡 Risque Modéré**
-        - Fumeur: NON
-        - Âge: 35-50 ans (bornes incluses)
-        - IMC: 25-35 (bornes incluses)
+        **🟡 Moderate risk**
+        - Smoker: no
+        - Age: 35 to 50 (inclusive)
+        - BMI: 25 to 35 (inclusive)
         {profile_charges('moderate')}
-        - Action: Primes standard
+        - Suggested action: standard premiums
         """)
     
     with col3:
         st.markdown(f"""
-        **🟢 Bas Risque**
-        - Fumeur: NON
-        - Âge: < 35 ans
-        - IMC: 18.5 ≤ IMC < 25
+        **🟢 Low risk**
+        - Smoker: no
+        - Age: under 35
+        - BMI: 18.5 ≤ BMI < 25
         {profile_charges('low')}
-        - Action: Primes attractives
+        - Suggested action: attractive premiums
         """)
 
 # ============================================================================
@@ -547,8 +547,8 @@ with tab4:
 st.markdown("---")
 st.markdown(f"""
 <div style="text-align: center; color: #666; padding: 2rem 0;">
-    <p><strong>Dashboard Interactif Streamlit</strong> | Hackathon Subject 2: Analyzing Medical Insurance Costs</p>
-    <p>Données: Medical Cost Personal Datasets ({ins['count']:,} observations après nettoyage) | © 2025</p>
+    <p><strong>Interactive Streamlit dashboard</strong> | Hackathon Subject 2: Analyzing Medical Insurance Costs</p>
+    <p>Data: Medical Cost Personal Datasets ({ins['count']:,} policyholders after cleaning) | © 2025</p>
 </div>
 """, unsafe_allow_html=True)
 
