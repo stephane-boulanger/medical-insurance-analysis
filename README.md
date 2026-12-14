@@ -1,5 +1,7 @@
 # Medical insurance cost analysis
 
+[![CI](https://github.com/stephane-boulanger/medical-insurance-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/stephane-boulanger/medical-insurance-analysis/actions/workflows/ci.yml)
+
 Analysis of individual medical insurance charges in the US: a five-step Python pipeline, a cross-validated
 model and an interactive Streamlit dashboard. Group project built in two days (22–23 October 2025) for
 Hackathon #1 of the PST&B / Developers Institute "Gen AI & Machine Learning" bootcamp, with
@@ -93,5 +95,6 @@ Code: [MIT](LICENSE). Data: see [Data](#data).
 
 December 2026 maintenance, on top of the original history: dependency ranges updated (the pipeline now runs on
 current pandas and Matplotlib), one-command launch, English README, tests, dashboard figures computed from the
-data, English labels, and a cross-validated model. The French report delivered at the hackathon was replaced by a generated English report;
+data, English labels, a cross-validated model, and continuous integration (tests and the full pipeline on
+Python 3.11 and 3.14). The French report delivered at the hackathon was replaced by a generated English report;
 it contained figures that the data does not support and remains available in the git history.
