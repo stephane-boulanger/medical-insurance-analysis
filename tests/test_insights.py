@@ -110,6 +110,14 @@ def test_dashboard_runs_and_shows_computed_figures(monkeypatch):
     app = AppTest.from_file(str(REPO / "dashboard_app.py"), default_timeout=120).run()
     assert not app.exception
     text = "\n".join(block.value for block in app.markdown)
-    assert f"{ins['smoker_ratio']:.1f}x plus cher" in text
-    assert f"{ins['smoker_cost_share']:.0f}% des coûts" in text
-    assert f"{ins['count']:,} observations" in text
+    assert f"{ins['smoker_ratio']:.1f}x more</strong>" in text
+    assert f"{ins['smoker_cost_share']:.0f}% of total charges" in text
+    assert f"{ins['count']:,} policyholders after cleaning" in text
+
+
+def test_tracked_report_matches_the_data(monkeypatch):
+    from report import build_report
+
+    cleaned = pd.read_csv(REPO / "data" / "insurance_clean.csv")
+    tracked = (REPO / "outputs" / "insights_report.md").read_text(encoding="utf-8")
+    assert build_report(cleaned) == tracked
