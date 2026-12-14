@@ -188,7 +188,7 @@ fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
 # Boxplot
 smoker_data = [non_smoker_charges, smoker_charges]
-bp = axes[0].boxplot(smoker_data, labels=['Non-fumeur', 'Fumeur'], patch_artist=True)
+bp = axes[0].boxplot(smoker_data, tick_labels=['Non-fumeur', 'Fumeur'], patch_artist=True)
 bp['boxes'][0].set_facecolor('lightgreen')
 bp['boxes'][1].set_facecolor('lightcoral')
 axes[0].set_ylabel('Charges ($)', fontsize=12, fontweight='bold')

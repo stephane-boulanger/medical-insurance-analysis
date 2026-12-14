@@ -111,7 +111,7 @@ fig, axes = plt.subplots(2, 2, figsize=(16, 12))
 # Boxplot des charges par région
 region_charges = [df[df['region'] == region]['charges'].values 
                  for region in df['region'].unique()]
-bp = axes[0, 0].boxplot(region_charges, labels=df['region'].unique(), patch_artist=True)
+bp = axes[0, 0].boxplot(region_charges, tick_labels=df['region'].unique(), patch_artist=True)
 for patch, color in zip(bp['boxes'], sns.color_palette("Set2", 4)):
     patch.set_facecolor(color)
 axes[0, 0].set_xlabel('Région', fontsize=12, fontweight='bold')
