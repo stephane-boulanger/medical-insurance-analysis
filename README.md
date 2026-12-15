@@ -96,9 +96,9 @@ redistributed here with that attribution and is not covered by the MIT license b
   quoted in the dashboard text (`insights.py`), the consistency of the tracked report with the data and the
   model evaluation. AppTest covers profile changes, sparse matches, model values and filter recovery.
   The tests do not check chart layout or the regional analysis script.
-- The dashboard, the charts, the script output and the report are in English. Three documents from the hackathon
-  remain in French: [`README.fr.md`](README.fr.md), `GUIDE_STREAMLIT.md` and `GUIDE_VISUALISATIONS.md`; they describe
-  the project as delivered in October 2025 and are not kept up to date. Chart file names are still in French.
+- The dashboard, the charts, the script output and the report are in English. Chart file names are still in French.
+  The French README and the two guides delivered at the hackathon described the October 2025 version; they were
+  removed and remain available in the git history.
 
 ## License
 
