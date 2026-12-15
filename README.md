@@ -7,6 +7,8 @@ model and an interactive Streamlit dashboard. Group project built in two days (2
 Hackathon #1 of the PST&B / Developers Institute "Gen AI & Machine Learning" bootcamp, with
 [@mehdialajhoury](https://github.com/mehdialajhoury).
 
+**Live dashboard:** https://medical-insurance-charges-explorer.streamlit.app (hosted on Streamlit Community Cloud; it sleeps when unused and may take a minute to wake up)
+
 ![Streamlit dashboard](docs/dashboard.png)
 
 ## Explore the dashboard
