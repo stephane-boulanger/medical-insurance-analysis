@@ -106,6 +106,5 @@ Code: [MIT](LICENSE). Data: see [Data](#data).
 Maintenance on top of the original history: dependency ranges updated (the pipeline now runs on
 current pandas and Matplotlib), one-command launch, English README, tests, dashboard figures computed from the
 data, English labels, a cross-validated model, continuous integration (tests and the full pipeline on
-Python 3.11 and 3.14), and a dashboard with a profile explorer and model diagnostics. The French report delivered
-at the hackathon was replaced by a generated English report because
-it contained figures unsupported by the data. The original remains available in the git history.
+Python 3.11 and 3.14), and a dashboard with a profile explorer and model diagnostics. The report is now in English
+and generated from the data, so its figures can be traced. The original French report remains in the git history.
