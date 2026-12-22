@@ -210,9 +210,9 @@ axes[2].set_title('Log Distribution of Charges', fontsize=14, fontweight='bold')
 axes[2].grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/01_distribution_charges.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/01_charges_distribution.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 01_distribution_charges.png")
+print("✓ Saved: 01_charges_distribution.png")
 
 # Visualization 2: Distribution of numerical variables
 fig, axes = plt.subplots(2, 3, figsize=(18, 10))
@@ -240,9 +240,9 @@ for idx, (col, color) in enumerate(zip(numerical_cols, colors)):
     axes[idx + 3].grid(True, alpha=0.3, axis='y')
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/02_distribution_variables_numeriques.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/02_numeric_variables_distribution.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 02_distribution_variables_numeriques.png")
+print("✓ Saved: 02_numeric_variables_distribution.png")
 
 # Visualization 3: Distribution of categorical variables
 fig, axes = plt.subplots(1, 3, figsize=(18, 5))
@@ -264,9 +264,9 @@ for idx, (col, color) in enumerate(zip(categorical_cols, colors_cat)):
                       ha='center', va='bottom', fontsize=10, fontweight='bold')
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/03_distribution_variables_categorielles.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/03_categorical_variables_distribution.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 03_distribution_variables_categorielles.png")
+print("✓ Saved: 03_categorical_variables_distribution.png")
 
 # ============================================================================
 # 10. EDA SUMMARY

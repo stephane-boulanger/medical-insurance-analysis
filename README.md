@@ -76,7 +76,7 @@ MPLBACKEND=Agg .venv/bin/python run_all.py && .venv/bin/python report.py && .ven
 
 `run_all.py` runs the five steps in order and stops at the first failure. `dashboard_app.py` reads the cleaned
 data and caches the full-sample fit and cross-validation separately. The dashboard and `report.py`
-share descriptive figures from `insights.py`. `create_interactive_map_v2.py` builds a
+share descriptive figures from `insights.py`. `create_interactive_map.py` builds a
 standalone Plotly map of average charges by US region (the map loads Plotly from its CDN, so it needs a connection).
 
 ## Data
@@ -96,9 +96,6 @@ redistributed here with that attribution and is not covered by the MIT license b
   quoted in the dashboard text (`insights.py`), the consistency of the tracked report with the data and the
   model evaluation. AppTest covers profile changes, sparse matches, model values and filter recovery.
   The tests do not check chart layout or the regional analysis script.
-- The dashboard, the charts, the script output and the report are in English. Chart file names are still in French.
-  The French README and the two guides delivered at the hackathon described the October 2025 version; they were
-  removed and remain available in the git history.
 
 ## License
 

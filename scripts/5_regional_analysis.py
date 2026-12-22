@@ -150,9 +150,9 @@ axes[1, 1].set_title('Breakdown of Observations by Region',
                     fontsize=14, fontweight='bold')
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/01_analyse_regionale_overview.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/01_regional_overview.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 01_analyse_regionale_overview.png")
+print("✓ Saved: 01_regional_overview.png")
 
 # Visualization 2: Multivariate regional comparisons
 fig, axes = plt.subplots(2, 2, figsize=(16, 12))
@@ -195,9 +195,9 @@ axes[1, 1].set_title('Average Number of Children by Region', fontsize=14, fontwe
 axes[1, 1].grid(True, alpha=0.3, axis='x')
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/02_comparaisons_regionales.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/02_regional_comparisons.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 02_comparaisons_regionales.png")
+print("✓ Saved: 02_regional_comparisons.png")
 
 # Visualization 3: Region × smoker heatmap
 pivot_table = df.pivot_table(values='charges', index='region', columns='smoker', aggfunc='mean')
@@ -209,9 +209,9 @@ plt.title('Average Charges by Region and Smoker Status', fontsize=16, fontweight
 plt.xlabel('Smoker Status', fontsize=12, fontweight='bold')
 plt.ylabel('Region', fontsize=12, fontweight='bold')
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/03_heatmap_region_fumeur.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/03_heatmap_region_smoker.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 03_heatmap_region_fumeur.png")
+print("✓ Saved: 03_heatmap_region_smoker.png")
 
 # ============================================================================
 # 6. SUMMARY OF THE REGIONAL ANALYSIS
