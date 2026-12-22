@@ -126,9 +126,9 @@ axes[1, 1].set_ylabel('Charges ($)', fontsize=12, fontweight='bold')
 axes[1, 1].tick_params(axis='x', rotation=45)
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/09_violin_plots_comparatifs.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/09_comparative_violin_plots.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 09_violin_plots_comparatifs.png")
+print("✓ Saved: 09_comparative_violin_plots.png")
 
 # ============================================================================
 # 5. SWARM PLOTS TO VISUALIZE DISTRIBUTIONS

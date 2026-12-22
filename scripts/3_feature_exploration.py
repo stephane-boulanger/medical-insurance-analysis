@@ -73,9 +73,9 @@ sns.heatmap(correlation_matrix, annot=True, fmt='.3f', cmap='coolwarm',
             mask=mask, vmin=-1, vmax=1)
 plt.title('Correlation Matrix of Variables', fontsize=16, fontweight='bold', pad=20)
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/01_matrice_correlation.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/01_correlation_matrix.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("\n✓ Saved: 01_matrice_correlation.png")
+print("\n✓ Saved: 01_correlation_matrix.png")
 
 # ============================================================================
 # 3. IMPACT OF AGE ON CHARGES
@@ -114,9 +114,9 @@ axes[1].set_ylabel('Charges ($)', fontsize=12, fontweight='bold')
 axes[1].set_title('Charges by Age Category', fontsize=14, fontweight='bold')
 axes[1].get_figure().suptitle('')  # Remove the automatic title
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/02_impact_age.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/02_age_impact.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 02_impact_age.png")
+print("✓ Saved: 02_age_impact.png")
 
 # ============================================================================
 # 4. IMPACT OF BMI ON CHARGES
@@ -156,9 +156,9 @@ axes[1].set_title('Charges by BMI Category', fontsize=14, fontweight='bold')
 axes[1].tick_params(axis='x', rotation=45)
 axes[1].get_figure().suptitle('')
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/03_impact_bmi.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/03_bmi_impact.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 03_impact_bmi.png")
+print("✓ Saved: 03_bmi_impact.png")
 
 # ============================================================================
 # 5. IMPACT OF SMOKER STATUS (MAJOR FACTOR)
@@ -215,9 +215,9 @@ for i, v in enumerate(smoker_means.values):
                 fontsize=11, fontweight='bold')
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/04_impact_fumeur.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/04_smoker_impact.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 04_impact_fumeur.png")
+print("✓ Saved: 04_smoker_impact.png")
 
 # ============================================================================
 # 6. IMPACT OF NUMBER OF CHILDREN
@@ -258,9 +258,9 @@ for i, v in enumerate(children_means.values):
                 fontsize=10, fontweight='bold')
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/05_impact_enfants.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/05_children_impact.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 05_impact_enfants.png")
+print("✓ Saved: 05_children_impact.png")
 
 # ============================================================================
 # 7. INTERACTIONS BETWEEN VARIABLES
@@ -300,9 +300,9 @@ axes[1].legend()
 axes[1].grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig(f'{OUTPUT_DIR}/06_interactions_variables.png', dpi=300, bbox_inches='tight')
+plt.savefig(f'{OUTPUT_DIR}/06_variable_interactions.png', dpi=300, bbox_inches='tight')
 plt.close()
-print("✓ Saved: 06_interactions_variables.png")
+print("✓ Saved: 06_variable_interactions.png")
 
 # ============================================================================
 # 8. FEATURE EXPLORATION SUMMARY
