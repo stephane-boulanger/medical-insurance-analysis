@@ -2,10 +2,14 @@
 
 [![CI](https://github.com/stephane-boulanger/medical-insurance-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/stephane-boulanger/medical-insurance-analysis/actions/workflows/ci.yml)
 
-Analysis of individual medical insurance charges in the US: a five-step Python pipeline, a cross-validated
-model and an interactive Streamlit dashboard. Group project built in two days in October 2025 for
+**In one public US dataset, smokers are charged almost four times as much as non-smokers: about $32,050 on average, against
+$8,441.** What else drives the bill, and how well can a model predict it?
+
+This project answers with a five-step Python pipeline, a cross-validated model and an interactive Streamlit dashboard, on a
+public dataset of US medical insurance charges. It started as a group project, built in two days in October 2025 for
 Hackathon #1 of the PST&B / Developers Institute "Gen AI & Machine Learning" bootcamp, with
-[@mehdialajhoury](https://github.com/mehdialajhoury).
+[@mehdialajhoury](https://github.com/mehdialajhoury); the model came later. I joined that bootcamp after working in customer experience at AXA
+Banque, SNCF Connect, Verisure and Accor Digital.
 
 **Live dashboard:** https://medical-insurance-charges-explorer.streamlit.app (hosted on Streamlit Community Cloud; it sleeps when unused and may take a minute to wake up)
 
@@ -25,7 +29,8 @@ Hackathon #1 of the PST&B / Developers Institute "Gen AI & Machine Learning" boo
 
 Figures computed by the pipeline on the cleaned dataset (1,337 policyholders after removing one duplicate):
 
-- Smoking status dominates everything else: smokers are charged about $32,050 on average, non-smokers about $8,441.
+- Smoking status dominates everything else (correlation with charges: 0.79): smokers are 20.5% of the policyholders, but
+  49% of the total charges.
 - Age and BMI matter far less on their own (correlation with charges: 0.30 and 0.20).
 - Mean charge is $13,279 for a median of $9,386: the distribution is strongly right-skewed.
 - Regional gaps are modest: from about $12,350 (southwest) to $14,735 (southeast).
