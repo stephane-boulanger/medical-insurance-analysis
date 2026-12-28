@@ -9,7 +9,7 @@ A model that only gives a price is hard to trust. This one prints a receipt, wit
 
 [**Open the page**](https://stephane-boulanger.github.io/medical-insurance-analysis/), flip the switch, and watch the total.
 
-![A receipt for a woman of 40. One click makes her a smoker and the total goes from $7,132 to $21,236. A second click takes her BMI from 28 to 31 and the total reaches $38,434. Then a chart shows the jump at a BMI of 30](docs/demo.gif)
+![A receipt for a woman of 40. One click makes her a smoker and the total goes from $7,132 to $21,236. A second click takes her BMI from 28 to 31 and the total reaches $38,434. Then a chart shows the jump past a BMI of 30](docs/demo.gif)
 
 ## Why I built it
 
@@ -28,13 +28,13 @@ AXA Banque, SNCF Connect, Verisure and Accor Digital.
 
 How far off is each model, on people it had not seen?
 
-| Model | Average miss |
+| Model | Average error |
 |---|--:|
-| Always say the average | $9,104 |
+| Always guess the average | $9,104 |
 | Linear regression | $4,226 |
 | **Gradient-boosted trees, the model of the page** | **$2,536** |
 
-The data is simulated, from US Census statistics, so these numbers say nothing about real bills.
+The data is simulated from US Census statistics.
 [All the figures, the method and the limits](docs/details.md)
 
 ## How it works

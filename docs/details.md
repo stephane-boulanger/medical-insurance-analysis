@@ -11,8 +11,17 @@
   told. When a detail is not known yet, a tree averages its two branches by the number of people in each. A test computes a few
   receipts the slow way, over the 720 orders.
 - The first line is the average bill. The lines are rounded so that every receipt adds up to the dollar.
-- "Similar people" follows the rule of the dashboard: same smoker status, age within 5 years, BMI within 3 points. Below 10
-  people, the page says so instead of giving a middle bill.
+- "Similar people" follows the rule of the dashboard, without the person on the receipt: same smoker status, age within 5 years, BMI within 3 points. Below 10
+  people, the page says so instead of giving a median.
+
+## Run it without `make`
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+MPLBACKEND=Agg .venv/bin/python run_all.py && .venv/bin/python report.py && .venv/bin/python model.py
+.venv/bin/python build_page.py
+.venv/bin/python -m streamlit run dashboard_app.py
+```
 
 ## The Streamlit dashboard
 
@@ -84,10 +93,10 @@ redistributed here with that attribution and is not covered by the MIT license b
 
 - **The data is simulated.** The `insurance` file comes from Brett Lantz's book *Machine Learning with R*. The
   [documentation of an R package that ships it](https://www.rdocumentation.org/packages/liver/versions/1.29/topics/insurance)
-  says it was simulated from US Census Bureau statistics. The jump at a BMI of 30 is a fact about this file, not about medicine.
+  says it was simulated from US Census Bureau statistics. The jump past a BMI of 30 is a fact about this file, not about medicine.
 - The analysis describes associations, and the model errors are cross-validated estimates on that dataset only (see the
   limits in `outputs/model_results.md`).
-- On the page, a person of the data set gets a bill from a model that has seen them. The average miss of $2,536 comes from
+- On the page, a person of the data set gets a bill from a model that has seen them. The average error of $2,536 comes from
   people it had not seen.
 - Tests cover the cleaning step (duplicate removal, age and BMI categories, missing values), the figures
   quoted in the dashboard text (`insights.py`), the consistency of the tracked report with the data and the

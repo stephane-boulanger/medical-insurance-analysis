@@ -21,7 +21,7 @@ h1 { font-size:clamp(46px,6.4vw,84px); line-height:.94; letter-spacing:-.045em; 
 h2 { font-size:clamp(29px,3.4vw,42px); line-height:1.06; letter-spacing:-.03em; font-weight:800; text-wrap:balance; }
 a { color:inherit; text-underline-offset:3px; }
 :focus-visible { outline:3px solid var(--calm); outline-offset:3px; }
-.hero { display:grid; grid-template-columns:minmax(0,1fr) 430px; gap:72px; align-items:center; min-height:min(860px,100vh); padding:36px 0; }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) 430px; gap:72px; align-items:center; min-height:min(740px,calc(100vh - 130px)); padding:36px 0; }
 .lead { font-size:19px; margin:18px 0 26px; max-width:30em; }
 .panel { display:grid; gap:18px; max-width:520px; }
 .switch { display:grid; grid-template-columns:1fr 1fr; border:2px solid var(--ink); border-radius:14px; overflow:hidden; padding:0; }
@@ -30,7 +30,7 @@ a { color:inherit; text-underline-offset:3px; }
 .switch label:has(:checked) { background:var(--calm); color:#fff; }
 .switch label.hot:has(:checked) { background:var(--hot); }
 .switch label:has(:focus-visible) { outline:3px solid var(--ink); outline-offset:-6px; }
-.slide { display:grid; grid-template-columns:88px minmax(0,1fr) 52px; gap:14px; align-items:center; font-weight:600; }
+.slide { display:grid; grid-template-columns:88px minmax(0,1fr) 64px; gap:14px; align-items:center; font-weight:600; }
 .slide output { text-align:right; font:700 19px var(--mono); }
 input[type=range] { width:100%; accent-color:var(--ink); height:28px; cursor:pointer; }
 .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
@@ -71,7 +71,7 @@ canvas { display:block; width:100%; height:430px; cursor:pointer; touch-action:m
 .miss span { display:flex; align-items:center; gap:12px; font:700 18px var(--mono); } .miss i { height:26px; background:var(--line); border-radius:0 4px 4px 0; } .miss li:last-child i { background:var(--ink); }
 footer { margin-top:64px; padding-top:22px; border-top:1.5px solid var(--line); font-size:15.5px; color:var(--soft); } footer p + p { margin-top:8px; }
 @media (max-width:960px) { .hero { grid-template-columns:1fr; gap:26px; min-height:0; align-items:start; } .panel { max-width:none; } .receipt { transform:none; } }
-@media (max-width:560px) { main { padding:0 18px 52px; } .hero { padding:20px 0; gap:16px; } h1 { font-size:44px; } .lead { font-size:16.5px; margin:9px 0 14px; line-height:1.4; } .panel { gap:9px; } .switch label { padding:9px 6px; font-size:17px; } .slide { grid-template-columns:70px minmax(0,1fr) 46px; font-size:16px; }
+@media (max-width:560px) { main { padding:0 18px 52px; } .hero { padding:20px 0; gap:16px; } h1 { font-size:44px; } .lead { font-size:16.5px; margin:9px 0 14px; line-height:1.4; } .panel { gap:9px; } .switch label { padding:9px 6px; font-size:17px; } .slide { grid-template-columns:70px minmax(0,1fr) 62px; gap:10px; font-size:16px; }
   .try { font-size:15px; gap:8px; } .try button { padding:7px 13px; font-size:15px; } .receipt { padding:16px 18px 30px; font-size:14.5px; } .receipt header { padding-bottom:8px; margin-bottom:5px; } .receipt header b { font-size:17px; } .items li { padding:3px 7px; } .total { margin-top:5px; padding-top:7px; } .total strong { font-size:38px; } .bars { display:none; }
   section { padding-top:48px; } .card { padding:16px 14px; } canvas { height:340px; } .four { gap:10px; } .four div { padding:14px 15px; } .miss li { grid-template-columns:1fr; gap:4px; } }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
@@ -85,9 +85,9 @@ footer { margin-top:64px; padding-top:22px; border-top:1.5px solid var(--line); 
       <p class="lead">Describe a person. A model estimates their medical bill, and the receipt shows what each detail adds.</p>
       <form class="panel" id="person" autocomplete="off">
         <fieldset class="switch"><legend style="position:absolute;clip-path:inset(50%)">Smoker?</legend><label><input type="radio" name="smoker" value="no" checked>Non-smoker</label><label class="hot"><input type="radio" name="smoker" value="yes">Smoker</label></fieldset>
-        <label class="slide">Age <input type="range" name="age" step="1"><output></output></label>
-        <label class="slide">BMI <input type="range" name="bmi" step="0.5"><output></output></label>
-        <label class="slide">Children <input type="range" name="children" step="1"><output></output></label>
+        <label class="slide">Age <input type="range" name="age" step="1"><output aria-live="off"></output></label>
+        <label class="slide">BMI <input type="range" name="bmi" step="0.5"><output aria-live="off"></output></label>
+        <label class="slide">Children <input type="range" name="children" step="1"><output aria-live="off"></output></label>
         <div class="pair"><label>Sex<select name="sex"><option value="female">Female</option><option value="male">Male</option></select></label><label>Region<select name="region"><option value="northeast">Northeast</option><option value="northwest">Northwest</option><option value="southeast">Southeast</option><option value="southwest">Southwest</option></select></label></div>
         <div class="try"><span id="hint"></span><button type="button" id="next"></button></div>
       </form>
@@ -104,7 +104,7 @@ footer { margin-top:64px; padding-top:22px; border-top:1.5px solid var(--line); 
   </div>
 
   <section id="cliff">
-    <h2>For smokers, the bill jumps at a BMI of 30</h2>
+    <h2>For smokers, the bill jumps past a BMI of 30</h2>
     <p id="cliffText"></p>
     <div class="card">
       <div class="legend"><span><i></i>Non-smokers</span><span class="hot"><i></i>Smokers</span><span class="you"><i></i>Your person</span></div>
@@ -116,7 +116,7 @@ footer { margin-top:64px; padding-top:22px; border-top:1.5px solid var(--line); 
 
   <section id="error">
     <h2>How far off is the model?</h2>
-    <p>Average miss per person, on people the model had not seen.</p>
+    <p>Average error per person, on people the model had not seen.</p>
     <div class="card"><ul class="miss" id="miss"></ul></div>
   </section>
 
@@ -130,11 +130,11 @@ footer { margin-top:64px; padding-top:22px; border-top:1.5px solid var(--line); 
 const D = /*DATA*/, $ = id => document.getElementById(id), form = $("person"), many = n => Math.round(n).toLocaleString("en-US"), dollars = n => (n < 0 ? "−$" : "$") + many(Math.abs(n))
 const people = D.people.map(([age, male, bmi, children, smoker, region, charges]) => ({ age, sex: male ? "male" : "female", bmi, children, smoker: smoker ? "yes" : "no", region, charges }))
 const still = matchMedia("(prefers-reduced-motion: reduce)"), cap = s => s[0].toUpperCase() + s.slice(1), css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-let chosen = null, before = null, shown = 0, counting = 0 // chosen: a person of the data set. before: the lines of the last receipt
+let chosen = null, exact = null, before = null, shown = 0, counting = 0 // chosen: a person of the data set. exact: their BMI, until its slider moves. before: the lines of the last receipt
 
 for (const name of ["age", "bmi", "children"]) { const all = people.map(p => p[name]); form[name].min = Math.floor(Math.min(...all)); form[name].max = Math.ceil(Math.max(...all)) }
-const person = () => chosen ?? { smoker: form.smoker.value, age: +form.age.value, bmi: +form.bmi.value, children: +form.children.value, sex: form.sex.value, region: form.region.value }
-function set(p) { for (const [name, value] of Object.entries(p)) if (form[name]) form[name].value = value }
+const person = () => chosen ?? { smoker: form.smoker.value, age: +form.age.value, bmi: exact ?? +form.bmi.value, children: +form.children.value, sex: form.sex.value, region: form.region.value }
+function set(p) { if ("bmi" in p) exact = null; for (const [name, value] of Object.entries(p)) if (form[name]) form[name].value = value }
 
 const NAMES = { sex: p => cap(p.sex), smoker: p => p.smoker === "yes" ? "Smoker" : "Non-smoker", region: p => cap(p.region), age: p => `Age ${p.age}`, bmi: p => `BMI ${p.bmi}`, children: p => p.children === 1 ? "1 child" : `${p.children || "No"} children` }
 const ORDER = ["smoker", "age", "bmi", "children", "region", "sex"]
@@ -154,10 +154,10 @@ function print() {
   for (const name of ["age", "bmi", "children"]) form[name].nextElementSibling.textContent = p[name]
   $("items").replaceChildren(line("Average bill", bill.average), ...ORDER.map(name => line(NAMES[name](p), amounts[name], true, before && Math.abs(amounts[name] - before[name]) >= 1000)))
   before = amounts; count(bill.total); $("who").textContent = chosen ? `someone in the data, charged ${dollars(chosen.charges)}` : "an estimate, not a quote"
-  const near = people.filter(o => o.smoker === p.smoker && Math.abs(o.age - p.age) <= D.similar.age && Math.abs(+(o.bmi - p.bmi).toFixed(10)) <= D.similar.bmi), words = document.createElement("b")
+  const near = people.filter(o => o !== chosen && o.smoker === p.smoker && Math.abs(o.age - p.age) <= D.similar.age && Math.abs(+(o.bmi - p.bmi).toFixed(10)) <= D.similar.bmi), words = document.createElement("b")
   if (near.length < D.similar["at least"]) $("like").textContent = near.length ? `Only ${near.length} similar ${near.length === 1 ? "person" : "people"} in the data: read this total with care.` : "Nobody similar in the data: read this total with care."
-  else { words.textContent = dollars(median(near.map(o => o.charges))); $("like").replaceChildren(`${near.length} similar people in the data. Their middle bill: `, words) }
-  $("off").textContent = `The model misses by ${dollars(D.errors["Gradient-boosted trees"])} on average.`
+  else { words.textContent = dollars(median(near.map(o => o.charges))); $("like").replaceChildren(`${near.length} similar people in the data. Their median bill: `, words) }
+  $("off").textContent = `The model is off by ${dollars(D.errors["Gradient-boosted trees"])} on average.`
   $("bars").replaceChildren(...[...String(bill.total * 7919 + 1e9)].flatMap(n => [1 + n % 4, 1 + n % 3]).map((w, i) => { const bar = document.createElement("i"); bar.style.width = w + "px"; bar.style.marginRight = i % 3 + "px"; return bar }))
   suggest(p); draw(p, bill.total); clearTimeout(print.later); print.later = setTimeout(() => $("said").textContent = `Total ${dollars(bill.total)}`, 700)
 }
@@ -165,10 +165,10 @@ function print() {
 // One thing to try next, from what the visitor has now
 function suggest(p) {
   const [hint, label, change] = p.smoker === "no" ? ["Same person, one switch:", "Make them a smoker", { smoker: "yes" }]
-    : p.bmi < 30 ? ["Now cross a BMI of 30:", "Set BMI to 31", { bmi: 31 }] : ["Now go back under 30:", "Set BMI to 29", { bmi: 29 }]
+    : p.bmi <= 30 ? ["Now cross a BMI of 30:", "Set BMI to 31", { bmi: 31 }] : ["Now go back below 30:", "Set BMI to 29", { bmi: 29 }]
   $("hint").textContent = hint; $("next").textContent = label; $("next").onclick = () => { release(); set(change); print() }
 }
-function release() { if (chosen) { set(chosen); chosen = null; $("up").hidden = true; $("picked").textContent = "Click a dot to print that person’s bill." } }
+function release() { if (chosen) { set(chosen); exact = chosen.bmi; chosen = null; $("up").hidden = true; $("picked").textContent = "Click a dot to print that person’s bill." } }
 form.addEventListener("input", e => { const now = { [e.target.name]: e.target.value }; release(); set(now); print() })
 form.addEventListener("submit", e => e.preventDefault())
 function choose(p) { chosen = p; set(p); print(); $("up").hidden = false; $("picked").textContent = `${NAMES.smoker(p)}, ${p.age}, BMI ${p.bmi}: charged ${dollars(p.charges)}, estimated ${dollars(estimate(D.model, p))}.` }
@@ -191,8 +191,8 @@ $("any").onclick = () => choose(people[Math.floor(Math.random() * people.length)
 addEventListener("resize", () => draw(person(), shown))
 
 const [calm, hot] = [D.means.no, D.means.yes]; $("calmMeans").textContent = calm.map(dollars).join(" → "); $("hotMeans").textContent = hot.map(dollars).join(" → "); $("count").textContent = many(people.length)
-$("cliffText").textContent = `In this simulated data, smokers are ${D.smokers.share}% of the people and ${D.smokers["of charges"]}% of the charges. From a BMI of 30, their average bill almost doubles. For non-smokers, it hardly moves.`
-const worst = Math.max(...Object.values(D.errors)), LABEL = { "Mean baseline": "Always say the average", "Linear regression": "Linear regression", "Gradient-boosted trees": "This model (boosted trees)" }
+$("cliffText").textContent = `In this simulated data, smokers are ${D.smokers.share}% of the people and ${D.smokers["of charges"]}% of the charges. Past a BMI of 30, their average bill almost doubles. For non-smokers, it hardly moves.`
+const worst = Math.max(...Object.values(D.errors)), LABEL = { "Mean baseline": "Always guess the average", "Linear regression": "Linear regression", "Gradient-boosted trees": "This model (boosted trees)" }
 $("miss").replaceChildren(...Object.entries(D.errors).map(([name, miss]) => { const li = document.createElement("li"), row = document.createElement("span"), bar = document.createElement("i"); bar.style.width = `${miss / worst * 74}%`; row.append(bar, dollars(miss)); li.append(LABEL[name], row); return li }))
 set({ smoker: "no", age: 40, bmi: 28, children: 1, sex: "female", region: "southeast" }); print()
 </script>
