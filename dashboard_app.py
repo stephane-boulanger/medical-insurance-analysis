@@ -395,8 +395,8 @@ def model_view(data, scores, predicted, importance):
         )
     st.subheader("Limits of the comparison")
     st.write(
-        "The models used default settings on one public sample with no separate test set. Collection dates, "
-        "medical history and contract details are unknown. Performance may differ in another population."
+        "The models used default settings on one simulated sample with no separate test set. Medical history "
+        "and contract details are not in it. The errors say nothing about real bills."
     )
     st.write(
         "Permutation measures how average error changes when an input is shuffled. A small change can "

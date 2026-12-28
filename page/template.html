@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The itemized bill</title>
+<meta name="description" content="Describe a person. A model estimates their medical bill, and the receipt shows what each detail adds.">
+<meta property="og:title" content="The itemized bill">
+<meta property="og:description" content="Describe a person. A model estimates their medical bill, and the receipt shows what each detail adds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stephane-boulanger.github.io/medical-insurance-analysis/">
+<meta property="og:image" content="https://raw.githubusercontent.com/stephane-boulanger/medical-insurance-analysis/main/docs/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3b36'/%3E%3Cpath d='M9 6h14v20l-3.5-2.5L16 26l-3.500-2.500L9 26z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root { --ink:#0d2b27; --soft:#48635e; --plane:#d5ebe1; --paper:#fffefa; --line:#b5d3c6; --calm:#0b7285; --hot:#c93f0a; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+* { box-sizing:border-box; margin:0; }
+body { background:var(--plane); color:var(--ink); font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+main { max-width:1180px; margin:0 auto; padding:0 32px 72px; }
+h1 { font-size:clamp(46px,6.4vw,84px); line-height:.94; letter-spacing:-.045em; font-weight:800; }
+h2 { font-size:clamp(29px,3.4vw,42px); line-height:1.06; letter-spacing:-.03em; font-weight:800; text-wrap:balance; }
+a { color:inherit; text-underline-offset:3px; }
+:focus-visible { outline:3px solid var(--calm); outline-offset:3px; }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) 430px; gap:72px; align-items:center; min-height:min(740px,calc(100vh - 130px)); padding:36px 0; }
+.lead { font-size:19px; margin:18px 0 26px; max-width:30em; }
+.panel { display:grid; gap:18px; max-width:520px; }
+.switch { display:grid; grid-template-columns:1fr 1fr; border:2px solid var(--ink); border-radius:14px; overflow:hidden; padding:0; }
+.switch label { position:relative; text-align:center; font-weight:700; font-size:19px; padding:13px 8px; cursor:pointer; transition:background .18s,color .18s; }
+.switch input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.switch label:has(:checked) { background:var(--calm); color:#fff; }
+.switch label.hot:has(:checked) { background:var(--hot); }
+.switch label:has(:focus-visible) { outline:3px solid var(--ink); outline-offset:-6px; }
+.slide { display:grid; grid-template-columns:88px minmax(0,1fr) 64px; gap:14px; align-items:center; font-weight:600; }
+.slide output { text-align:right; font:700 19px var(--mono); }
+input[type=range] { width:100%; accent-color:var(--ink); height:28px; cursor:pointer; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.pair label { font-weight:600; font-size:15px; display:grid; gap:4px; }
+select { font:inherit; color:inherit; background:var(--paper); border:1.5px solid var(--line); border-radius:10px; padding:9px 11px; width:100%; }
+.try { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:16px; }
+button { font:inherit; font-weight:700; color:var(--ink); background:var(--paper); border:1.5px solid var(--ink); border-radius:999px; padding:9px 17px; cursor:pointer; min-height:44px; }
+button:hover { background:var(--ink); color:#fff; }
+.receipt { background:var(--paper); font-family:var(--mono); font-size:15.5px; padding:30px 28px 38px; position:relative; filter:drop-shadow(0 14px 26px #0d2b2733); transform:rotate(1.1deg);
+  --t:12px; clip-path:polygon(0 0,100% 0,100% calc(100% - var(--t)),95% 100%,90% calc(100% - var(--t)),85% 100%,80% calc(100% - var(--t)),75% 100%,70% calc(100% - var(--t)),65% 100%,60% calc(100% - var(--t)),55% 100%,50% calc(100% - var(--t)),45% 100%,40% calc(100% - var(--t)),35% 100%,30% calc(100% - var(--t)),25% 100%,20% calc(100% - var(--t)),15% 100%,10% calc(100% - var(--t)),5% 100%,0 calc(100% - var(--t))); }
+.shadow { filter:drop-shadow(0 16px 24px #0d2b2738); }
+.receipt header { text-align:center; border-bottom:2px dashed var(--line); padding-bottom:14px; margin-bottom:10px; }
+.receipt header b { display:block; font-size:21px; letter-spacing:.09em; }
+.receipt header span { color:var(--soft); font-size:13.5px; }
+.items { list-style:none; padding:0; }
+.items li { display:flex; gap:8px; align-items:baseline; padding:6px 7px; margin:0 -7px; border-radius:6px; }
+.items li::before { content:""; order:1; flex:1; border-bottom:2px dotted var(--line); transform:translateY(-4px); }
+.items li b { order:2; font-weight:600; white-space:nowrap; }
+.items li.up b { color:var(--hot); } .items li.down b { color:var(--calm); }
+.items li.moved { animation:moved 1.1s ease-out; }
+@keyframes moved { from { background:#ffd9a8; } to { background:transparent; } }
+.total { display:flex; justify-content:space-between; align-items:baseline; border-top:2px dashed var(--line); margin-top:10px; padding-top:12px; }
+.total span { font-weight:700; letter-spacing:.06em; } .total strong { font-size:45px; letter-spacing:-.05em; line-height:1.05; font-variant-numeric:tabular-nums; }
+.small { font-size:13.5px; line-height:1.5; color:var(--soft); margin-top:10px; }
+.small b { color:var(--ink); }
+.bars { height:38px; margin-top:16px; display:flex; gap:2px; justify-content:center; } .bars i { background:var(--ink); height:100%; }
+section { padding-top:64px; } section > p { max-width:41em; margin-top:12px; }
+.card { background:var(--paper); border-radius:18px; padding:22px 24px; margin-top:26px; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:15px; font-weight:600; margin-bottom:10px; }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:7px; background:var(--calm); } .legend .hot i { background:var(--hot); border-radius:2px; transform:rotate(45deg) scale(.86); } .legend .you i { background:transparent; border:3px solid var(--ink); }
+canvas { display:block; width:100%; height:430px; cursor:pointer; touch-action:manipulation; }
+.under { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; margin-top:14px; font-size:15.5px; }
+.four { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:26px; }
+.four div { background:var(--paper); border-radius:18px; padding:20px 24px; } .four h3 { font-size:17px; }
+.four p { font:700 clamp(22px,3vw,34px)/1.2 var(--mono); letter-spacing:-.05em; margin-top:6px; } .four small { color:var(--soft); font-size:15px; }
+.miss { list-style:none; padding:0; display:grid; gap:18px; }
+.miss li { display:grid; grid-template-columns:220px minmax(0,1fr); gap:18px; align-items:center; font-weight:600; }
+.miss span { display:flex; align-items:center; gap:12px; font:700 18px var(--mono); } .miss i { height:26px; background:var(--line); border-radius:0 4px 4px 0; } .miss li:last-child i { background:var(--ink); }
+footer { margin-top:64px; padding-top:22px; border-top:1.5px solid var(--line); font-size:15.5px; color:var(--soft); } footer p + p { margin-top:8px; }
+@media (max-width:960px) { .hero { grid-template-columns:1fr; gap:26px; min-height:0; align-items:start; } .panel { max-width:none; } .receipt { transform:none; } }
+@media (max-width:560px) { main { padding:0 18px 52px; } .hero { padding:20px 0; gap:16px; } h1 { font-size:44px; } .lead { font-size:16.5px; margin:9px 0 14px; line-height:1.4; } .panel { gap:9px; } .switch label { padding:9px 6px; font-size:17px; } .slide { grid-template-columns:70px minmax(0,1fr) 62px; gap:10px; font-size:16px; }
+  .try { font-size:15px; gap:8px; } .try button { padding:7px 13px; font-size:15px; } .receipt { padding:16px 18px 30px; font-size:14.5px; } .receipt header { padding-bottom:8px; margin-bottom:5px; } .receipt header b { font-size:17px; } .items li { padding:3px 7px; } .total { margin-top:5px; padding-top:7px; } .total strong { font-size:38px; } .bars { display:none; }
+  section { padding-top:48px; } .card { padding:16px 14px; } canvas { height:340px; } .four { gap:10px; } .four div { padding:14px 15px; } .miss li { grid-template-columns:1fr; gap:4px; } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div>
+      <h1>The itemized bill</h1>
+      <p class="lead">Describe a person. A model estimates their medical bill, and the receipt shows what each detail adds.</p>
+      <form class="panel" id="person" autocomplete="off">
+        <fieldset class="switch"><legend style="position:absolute;clip-path:inset(50%)">Smoker?</legend><label><input type="radio" name="smoker" value="no" checked>Non-smoker</label><label class="hot"><input type="radio" name="smoker" value="yes">Smoker</label></fieldset>
+        <label class="slide">Age <input type="range" name="age" step="1"><output aria-live="off"></output></label>
+        <label class="slide">BMI <input type="range" name="bmi" step="0.5"><output aria-live="off"></output></label>
+        <label class="slide">Children <input type="range" name="children" step="1"><output aria-live="off"></output></label>
+        <div class="pair"><label>Sex<select name="sex"><option value="female">Female</option><option value="male">Male</option></select></label><label>Region<select name="region"><option value="northeast">Northeast</option><option value="northwest">Northwest</option><option value="southeast">Southeast</option><option value="southwest">Southwest</option></select></label></div>
+        <div class="try"><span id="hint"></span><button type="button" id="next"></button></div>
+      </form>
+    </div>
+    <div class="shadow"><div class="receipt">
+      <header><b>ITEMIZED BILL</b><span id="who"></span></header>
+      <ul class="items" id="items"></ul>
+      <div class="total"><span>TOTAL</span><strong id="total"></strong></div>
+      <p class="small" id="like"></p>
+      <p class="small" id="off"></p>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <p id="said" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></p>
+    </div></div>
+  </div>
+
+  <section id="cliff">
+    <h2>For smokers, the bill jumps past a BMI of 30</h2>
+    <p id="cliffText"></p>
+    <div class="card">
+      <div class="legend"><span><i></i>Non-smokers</span><span class="hot"><i></i>Smokers</span><span class="you"><i></i>Your person</span></div>
+      <canvas id="chart" role="img" aria-label="Every person in the data set by BMI, across, and charges, up. The four averages below give the same story."></canvas>
+      <div class="under"><span><span id="picked">Click a dot to print that person’s bill.</span> <a id="up" href="#person" hidden>See the receipt</a></span><button type="button" id="any">Print someone’s bill</button></div>
+    </div>
+    <div class="four"><div><h3>Non-smokers</h3><p id="calmMeans"></p><small>average bill, BMI under 30, then 30 or more</small></div><div><h3>Smokers</h3><p id="hotMeans" style="color:var(--hot)"></p><small>average bill, BMI under 30, then 30 or more</small></div></div>
+  </section>
+
+  <section id="error">
+    <h2>How far off is the model?</h2>
+    <p>Average error per person, on people the model had not seen.</p>
+    <div class="card"><ul class="miss" id="miss"></ul></div>
+  </section>
+
+  <footer>
+    <p>The data is simulated: <span id="count"></span> people, built from US Census statistics for a machine learning book. It shows links, not causes, and this is not a quote.</p>
+    <p>The model runs in your browser. Nothing is sent. <a href="https://github.com/stephane-boulanger/medical-insurance-analysis">See the code and the method</a></p>
+  </footer>
+</main>
+<script>
+/*BILL*/
+const D = /*DATA*/, $ = id => document.getElementById(id), form = $("person"), many = n => Math.round(n).toLocaleString("en-US"), dollars = n => (n < 0 ? "−$" : "$") + many(Math.abs(n))
+const people = D.people.map(([age, male, bmi, children, smoker, region, charges]) => ({ age, sex: male ? "male" : "female", bmi, children, smoker: smoker ? "yes" : "no", region, charges }))
+const still = matchMedia("(prefers-reduced-motion: reduce)"), cap = s => s[0].toUpperCase() + s.slice(1), css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+let chosen = null, exact = null, before = null, shown = 0, counting = 0 // chosen: a person of the data set. exact: their BMI, until its slider moves. before: the lines of the last receipt
+
+for (const name of ["age", "bmi", "children"]) { const all = people.map(p => p[name]); form[name].min = Math.floor(Math.min(...all)); form[name].max = Math.ceil(Math.max(...all)) }
+const person = () => chosen ?? { smoker: form.smoker.value, age: +form.age.value, bmi: exact ?? +form.bmi.value, children: +form.children.value, sex: form.sex.value, region: form.region.value }
+function set(p) { if ("bmi" in p) exact = null; for (const [name, value] of Object.entries(p)) if (form[name]) form[name].value = value }
+
+const NAMES = { sex: p => cap(p.sex), smoker: p => p.smoker === "yes" ? "Smoker" : "Non-smoker", region: p => cap(p.region), age: p => `Age ${p.age}`, bmi: p => `BMI ${p.bmi}`, children: p => p.children === 1 ? "1 child" : `${p.children || "No"} children` }
+const ORDER = ["smoker", "age", "bmi", "children", "region", "sex"]
+function line(text, amount, sign, moved) {
+  const li = document.createElement("li"), b = document.createElement("b"); li.append(text, b)
+  b.textContent = sign ? (amount < 0 ? "−" : "+") + many(Math.abs(amount)) : many(amount); li.className = [sign && amount > 0 && "up", sign && amount < 0 && "down", moved && "moved"].filter(Boolean).join(" "); return li
+}
+function count(to) { // the total runs to its new value
+  cancelAnimationFrame(counting); const from = shown, start = performance.now(); if (still.matches || !from) { shown = to; $("total").textContent = dollars(to); return }
+  const step = now => { const t = Math.min(1, (now - start) / 450); shown = from + (to - from) * (1 - (1 - t) ** 3); $("total").textContent = dollars(shown); if (t < 1) counting = requestAnimationFrame(step); else shown = to }
+  counting = requestAnimationFrame(step)
+}
+function median(all) { const s = [...all].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 }
+
+function print() {
+  const p = person(), bill = wholeDollars(itemize(D.model, p)), amounts = Object.fromEntries(DETAILS.map((name, i) => [name, bill.lines[i]]))
+  for (const name of ["age", "bmi", "children"]) form[name].nextElementSibling.textContent = p[name]
+  $("items").replaceChildren(line("Average bill", bill.average), ...ORDER.map(name => line(NAMES[name](p), amounts[name], true, before && Math.abs(amounts[name] - before[name]) >= 1000)))
+  before = amounts; count(bill.total); $("who").textContent = chosen ? `someone in the data, charged ${dollars(chosen.charges)}` : "an estimate, not a quote"
+  const near = people.filter(o => o !== chosen && o.smoker === p.smoker && Math.abs(o.age - p.age) <= D.similar.age && Math.abs(+(o.bmi - p.bmi).toFixed(10)) <= D.similar.bmi), words = document.createElement("b")
+  if (near.length < D.similar["at least"]) $("like").textContent = near.length ? `Only ${near.length} similar ${near.length === 1 ? "person" : "people"} in the data: read this total with care.` : "Nobody similar in the data: read this total with care."
+  else { words.textContent = dollars(median(near.map(o => o.charges))); $("like").replaceChildren(`${near.length} similar people in the data. Their median bill: `, words) }
+  $("off").textContent = `The model is off by ${dollars(D.errors["Gradient-boosted trees"])} on average.`
+  $("bars").replaceChildren(...[...String(bill.total * 7919 + 1e9)].flatMap(n => [1 + n % 4, 1 + n % 3]).map((w, i) => { const bar = document.createElement("i"); bar.style.width = w + "px"; bar.style.marginRight = i % 3 + "px"; return bar }))
+  suggest(p); draw(p, bill.total); clearTimeout(print.later); print.later = setTimeout(() => $("said").textContent = `Total ${dollars(bill.total)}`, 700)
+}
+
+// One thing to try next, from what the visitor has now
+function suggest(p) {
+  const [hint, label, change] = p.smoker === "no" ? ["Same person, one switch:", "Make them a smoker", { smoker: "yes" }]
+    : p.bmi <= 30 ? ["Now cross a BMI of 30:", "Set BMI to 31", { bmi: 31 }] : ["Now go back below 30:", "Set BMI to 29", { bmi: 29 }]
+  $("hint").textContent = hint; $("next").textContent = label; $("next").onclick = () => { release(); set(change); print() }
+}
+function release() { if (chosen) { set(chosen); exact = chosen.bmi; chosen = null; $("up").hidden = true; $("picked").textContent = "Click a dot to print that person’s bill." } }
+form.addEventListener("input", e => { const now = { [e.target.name]: e.target.value }; release(); set(now); print() })
+form.addEventListener("submit", e => e.preventDefault())
+function choose(p) { chosen = p; set(p); print(); $("up").hidden = false; $("picked").textContent = `${NAMES.smoker(p)}, ${p.age}, BMI ${p.bmi}: charged ${dollars(p.charges)}, estimated ${dollars(estimate(D.model, p))}.` }
+
+// The 1,337 people: BMI across, charges up
+const chart = $("chart"), pad = { left: 52, right: 14, top: 12, bottom: 38 }, X = [15, 54], Y = [0, 66000]; let at = () => [0, 0]
+function draw(p, total) {
+  const w = chart.clientWidth, h = chart.clientHeight, r = devicePixelRatio || 1; if (!w) return; if (chart.width !== Math.round(w * r) || chart.height !== Math.round(h * r)) { chart.width = Math.round(w * r); chart.height = Math.round(h * r) }
+  const c = chart.getContext("2d"), ink = css("--ink"), soft = css("--soft"); c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, w, h)
+  at = (bmi, charge) => [pad.left + (bmi - X[0]) / (X[1] - X[0]) * (w - pad.left - pad.right), h - pad.bottom - (charge - Y[0]) / (Y[1] - Y[0]) * (h - pad.top - pad.bottom)]
+  c.font = `13px ${getComputedStyle(document.body).fontFamily}`; c.fillStyle = soft; c.textBaseline = "middle"; c.textAlign = "right"
+  for (let y = 0; y <= 60000; y += 20000) { const [, v] = at(0, y); c.strokeStyle = "#e4eee9"; c.lineWidth = 1; c.beginPath(); c.moveTo(pad.left, v); c.lineTo(w - pad.right, v); c.stroke(); c.fillText(y ? `$${y / 1000}k` : "$0", pad.left - 9, v) }
+  c.textAlign = "center"; for (let x = 20; x <= 50; x += 10) c.fillText(x, at(x, 0)[0], h - pad.bottom + 16); c.textAlign = "right"; c.fillText("BMI", w - pad.right, h - 7)
+  const cliff = at(30, 0)[0]; c.strokeStyle = ink; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(cliff, pad.top); c.lineTo(cliff, h - pad.bottom); c.stroke(); c.setLineDash([])
+  for (const hot of [false, true]) { c.fillStyle = css(hot ? "--hot" : "--calm"); c.globalAlpha = hot ? .72 : .42; for (const o of people) if ((o.smoker === "yes") === hot) { const [x, y] = at(o.bmi, o.charges); c.beginPath(); if (hot) { c.moveTo(x, y - 4.6); c.lineTo(x + 4.6, y); c.lineTo(x, y + 4.6); c.lineTo(x - 4.6, y) } else c.arc(x, y, 3.4, 0, 7); c.fill() } }
+  c.globalAlpha = 1; const [x, y] = at(p.bmi, chosen ? chosen.charges : total); c.beginPath(); c.arc(x, y, 11, 0, 7); c.lineWidth = 7; c.strokeStyle = "#fffefa"; c.stroke(); c.lineWidth = 3.5; c.strokeStyle = ink; c.stroke()
+}
+chart.onclick = e => { const box = chart.getBoundingClientRect(), far = p => { const [x, y] = at(p.bmi, p.charges); return Math.hypot(x - e.clientX + box.left, y - e.clientY + box.top) }, best = people.reduce((a, b) => far(b) < far(a) ? b : a); if (far(best) < 24) choose(best) }
+$("any").onclick = () => choose(people[Math.floor(Math.random() * people.length)])
+addEventListener("resize", () => draw(person(), shown))
+
+const [calm, hot] = [D.means.no, D.means.yes]; $("calmMeans").textContent = calm.map(dollars).join(" → "); $("hotMeans").textContent = hot.map(dollars).join(" → "); $("count").textContent = many(people.length)
+$("cliffText").textContent = `In this simulated data, smokers are ${D.smokers.share}% of the people and ${D.smokers["of charges"]}% of the charges. Past a BMI of 30, their average bill almost doubles. For non-smokers, it hardly moves.`
+const worst = Math.max(...Object.values(D.errors)), LABEL = { "Mean baseline": "Always guess the average", "Linear regression": "Linear regression", "Gradient-boosted trees": "This model (boosted trees)" }
+$("miss").replaceChildren(...Object.entries(D.errors).map(([name, miss]) => { const li = document.createElement("li"), row = document.createElement("span"), bar = document.createElement("i"); bar.style.width = `${miss / worst * 74}%`; row.append(bar, dollars(miss)); li.append(LABEL[name], row); return li }))
+set({ smoker: "no", age: 40, bmi: 28, children: 1, sex: "female", region: "southeast" }); print()
+</script>
+</body>
+</html>

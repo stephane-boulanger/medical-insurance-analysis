@@ -84,6 +84,6 @@ The profiles overlap in charges: the rules describe typical levels, not individu
 
 ## Limits
 
-- Descriptive analysis of one public dataset: associations, not causes.
-- No information on how or when the data was collected, so the figures should not be read as current market prices.
+- Descriptive analysis of one simulated dataset, built from US Census statistics for a machine learning book: associations, not causes.
+- Simulated charges are not market prices.
 - The risk profile rules are illustrative choices, not the result of a model.

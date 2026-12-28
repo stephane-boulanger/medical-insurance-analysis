@@ -152,12 +152,12 @@ def build_results(df):
         "",
         "## Limits",
         "",
-        f"- One public dataset of {len(df):,} rows, with no information on how or when it was collected: "
-        "the errors above say nothing about another population or another year.",
+        f"- One simulated dataset of {len(df):,} rows, built from US Census statistics for a machine learning book: "
+        "the errors above say nothing about real bills.",
         "- Cross-validation estimates the error on unseen rows of the same dataset; no separate test set was kept.",
         "- Six predictors only: nothing on medical history or on the insurance contract itself.",
         "- Permutation importance measures what the model uses, not what causes charges.",
-        "- This is an exercise on a public dataset, not a pricing tool.",
+        "- This is an exercise on simulated data, not a pricing tool.",
     ]
     return "\n".join(lines) + "\n"
 

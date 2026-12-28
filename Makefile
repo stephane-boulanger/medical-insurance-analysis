@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: run test dashboard clean
+.PHONY: run page test dashboard clean
 
 .venv: requirements.txt
 	python3 -m venv .venv
@@ -16,6 +16,10 @@ run: .venv
 # Tests of the cleaning step, the dashboard figures, the report and the model (tracked data untouched)
 test: .venv
 	$(PY) -m pytest -q
+
+# The page: page/index.html, one file that works offline
+page: .venv
+	$(PY) build_page.py
 
 # Interactive dashboard on http://localhost:8501 (needs the cleaned data produced by `make run`)
 dashboard: .venv
