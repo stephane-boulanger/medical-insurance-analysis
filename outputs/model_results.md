@@ -48,8 +48,8 @@ Half of the predictions are within $1,408 of the actual charge; one in ten is of
 
 ## Limits
 
-- One public dataset of 1,337 rows, with no information on how or when it was collected: the errors above say nothing about another population or another year.
+- One simulated dataset of 1,337 rows, built from US Census statistics for a machine learning book: the errors above say nothing about real bills.
 - Cross-validation estimates the error on unseen rows of the same dataset; no separate test set was kept.
 - Six predictors only: nothing on medical history or on the insurance contract itself.
 - Permutation importance measures what the model uses, not what causes charges.
-- This is an exercise on a public dataset, not a pricing tool.
+- This is an exercise on simulated data, not a pricing tool.

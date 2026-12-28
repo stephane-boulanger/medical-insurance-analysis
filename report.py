@@ -122,9 +122,8 @@ def build_report(df):
         table(["Profile", "Policyholders", "Minimum", "Median", "Maximum"], profile_rows),
         "The profiles overlap in charges: the rules describe typical levels, not individual outcomes.",
         "## Limits",
-        "- Descriptive analysis of one public dataset: associations, not causes.\n"
-        "- No information on how or when the data was collected, so the figures should not be read as current "
-        "market prices.\n"
+        "- Descriptive analysis of one simulated dataset, built from US Census statistics for a machine learning book: associations, not causes.\n"
+        "- Simulated charges are not market prices.\n"
         "- The risk profile rules are illustrative choices, not the result of a model.",
     ]
     return "\n\n".join(sections) + "\n"
